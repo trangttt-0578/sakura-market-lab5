@@ -20,6 +20,7 @@ Công cụ: **Claude Code** (VS Code, model Claude Opus 5.5) trong workspace có
 | Trước khi làm | Chọn **tự viết skill SWP** (vì lớp không phát), chọn tên và chế độ public của repo, mã học viên tạm |
 | Chốt SWP | Đọc 4 đề xuất sửa điểm trong số 30 issue mẫu skill chọn → **chấp nhận cả 4** (16-1, 14-3, 10-4, 03-2) |
 | Quyền GitHub | Tự cấp quyền `project` cho `gh` (đăng nhập trình duyệt) |
+| Sau khi đẩy lên GitHub | Tự thêm view Board cho Project (API không hỗ trợ tạo view); mở thử repo, Project, trang HTML bằng cửa sổ ẩn danh |
 
 Các bước còn lại (đọc 30 issue mẫu, kiểm tra số liệu, rà rủi ro) do AI làm và ghi lại dưới đây.
 
