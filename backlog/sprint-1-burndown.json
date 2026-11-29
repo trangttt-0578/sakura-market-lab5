@@ -1,0 +1,266 @@
+{
+ "iteration": "Sprint 1",
+ "period": "2026-12-07 → 2026-12-18 (giả lập)",
+ "planned": 65,
+ "points": [
+  {
+   "day": 0,
+   "label": "Bắt đầu",
+   "ideal": 65,
+   "actual": 65
+  },
+  {
+   "day": 1,
+   "label": "12/07",
+   "ideal": 58.5,
+   "actual": 63
+  },
+  {
+   "day": 2,
+   "label": "12/08",
+   "ideal": 52,
+   "actual": 59
+  },
+  {
+   "day": 3,
+   "label": "12/09",
+   "ideal": 45.5,
+   "actual": 54
+  },
+  {
+   "day": 4,
+   "label": "12/10",
+   "ideal": 39,
+   "actual": 46
+  },
+  {
+   "day": 5,
+   "label": "12/11",
+   "ideal": 32.5,
+   "actual": 41
+  },
+  {
+   "day": 6,
+   "label": "12/14",
+   "ideal": 26,
+   "actual": 36
+  },
+  {
+   "day": 7,
+   "label": "12/15",
+   "ideal": 19.5,
+   "actual": 36
+  },
+  {
+   "day": 8,
+   "label": "12/16",
+   "ideal": 13,
+   "actual": 28
+  },
+  {
+   "day": 9,
+   "label": "12/17",
+   "ideal": 6.5,
+   "actual": 20
+  },
+  {
+   "day": 10,
+   "label": "12/18",
+   "ideal": 0,
+   "actual": 15
+  }
+ ],
+ "byStatus": {
+  "Done": {
+   "count": 12,
+   "swp": 50,
+   "keys": [
+    "01-1",
+    "01-2",
+    "01-3",
+    "01-4",
+    "01-5",
+    "02-1",
+    "02-2",
+    "02-3",
+    "03-1",
+    "03-3",
+    "16-5",
+    "16-6"
+   ]
+  },
+  "In Review": {
+   "count": 1,
+   "swp": 5,
+   "keys": [
+    "03-2"
+   ]
+  },
+  "In Progress": {
+   "count": 1,
+   "swp": 8,
+   "keys": [
+    "03-6"
+   ]
+  },
+  "Blocked": {
+   "count": 1,
+   "swp": 2,
+   "keys": [
+    "11-11"
+   ]
+  }
+ },
+ "issues": [
+  {
+   "key": "01-1",
+   "title": "Dựng môi trường dev/stg/prod (Vercel hnd1 + Supabase Pro Tokyo, bật PITR)",
+   "swp": 5,
+   "hours": 20,
+   "owner": "BE-1",
+   "status": "Done",
+   "day": 3,
+   "note": ""
+  },
+  {
+   "key": "01-2",
+   "title": "CI trên PR: lint · typecheck · build · verify:db (PGlite)",
+   "swp": 3,
+   "hours": 12,
+   "owner": "BE-1",
+   "status": "Done",
+   "day": 2,
+   "note": ""
+  },
+  {
+   "key": "01-3",
+   "title": "Khung migration to-be + quy ước RPC và mã lỗi → thông điệp tiếng Nhật",
+   "swp": 5,
+   "hours": 20,
+   "owner": "BE-2",
+   "status": "Done",
+   "day": 4,
+   "note": ""
+  },
+  {
+   "key": "01-4",
+   "title": "Trigger nền: chặn DELETE trades, audit_logs append-only, log_action chuẩn hóa (G-16)",
+   "swp": 5,
+   "hours": 20,
+   "owner": "BE-2",
+   "status": "Done",
+   "day": 6,
+   "note": "Chậm 1 ngày: partition audit_logs cần quyền Supabase Pro"
+  },
+  {
+   "key": "01-5",
+   "title": "App shell: menu theo role, header 業務日 + trạng thái ngày, banner",
+   "swp": 3,
+   "hours": 12,
+   "owner": "FE-1",
+   "status": "Done",
+   "day": 4,
+   "note": ""
+  },
+  {
+   "key": "02-1",
+   "title": "user_accounts + user_roles, viết lại RLS theo role người (G-12)",
+   "swp": 8,
+   "hours": 32,
+   "owner": "BE-2",
+   "status": "Done",
+   "day": 8,
+   "note": "Chậm 3 ngày: viết lại RLS 18 bảng lâu hơn ước tính"
+  },
+  {
+   "key": "02-2",
+   "title": "SCR001 đăng nhập + MFA TOTP + khóa sau 5 lần sai + hết phiên 30 phút (G-20)",
+   "swp": 5,
+   "hours": 20,
+   "owner": "FE-1",
+   "status": "Done",
+   "day": 9,
+   "note": ""
+  },
+  {
+   "key": "02-3",
+   "title": "Route guard theo role và MFA (GUARD-001/002)",
+   "swp": 3,
+   "hours": 12,
+   "owner": "FE-1",
+   "status": "Done",
+   "day": 9,
+   "note": ""
+  },
+  {
+   "key": "03-1",
+   "title": "Bảng qualifications + qualification_events, ràng buộc basis ↔ org_type (G-01, G-02)",
+   "swp": 5,
+   "hours": 25,
+   "owner": "BE-1",
+   "status": "Done",
+   "day": 5,
+   "note": ""
+  },
+  {
+   "key": "03-2",
+   "title": "RPC chuyển trạng thái tư cách FLOW001 T1–T10 (đường khôi phục 許可 ≠ 承認)",
+   "swp": 5,
+   "hours": 25,
+   "owner": "BE-1",
+   "status": "In Review",
+   "day": null,
+   "note": "Bắt đầu muộn vì chờ 02-1 (RLS theo role); PR đang review"
+  },
+  {
+   "key": "03-3",
+   "title": "Hàm qualification_check() + thông điệp phân biệt 許可 / 承認 / 一時停止 / 再審査",
+   "swp": 5,
+   "hours": 25,
+   "owner": "BE-2",
+   "status": "Done",
+   "day": 10,
+   "note": ""
+  },
+  {
+   "key": "03-6",
+   "title": "SCR004 chi tiết tổ chức + lịch sử tư cách + hộp thoại chuyển trạng thái",
+   "swp": 8,
+   "hours": 40,
+   "owner": "FE-2",
+   "status": "In Progress",
+   "day": null,
+   "note": "Phụ thuộc 03-2; mới xong layout + lịch sử"
+  },
+  {
+   "key": "11-11",
+   "title": "[奨励金] Làm rõ công thức với khách (Q-01, Q-02, Q-11)",
+   "swp": 2,
+   "hours": 10,
+   "owner": "PL",
+   "status": "Blocked",
+   "day": null,
+   "note": "Khách chưa trả lời Q-02 (110/100 hay theo thuế suất gốc)"
+  },
+  {
+   "key": "16-5",
+   "title": "Quality gate cho PR: AI review + người review theo checklist",
+   "swp": 2,
+   "hours": 8,
+   "owner": "PL",
+   "status": "Done",
+   "day": 1,
+   "note": "Checklist review PR chốt ngày đầu"
+  },
+  {
+   "key": "16-6",
+   "title": "Bổ sung mã phần tử còn thiếu ở spec LAB-4 (nút 下書き破棄 SCR011, cột 処理結果 SCR016)",
+   "swp": 1,
+   "hours": 4,
+   "owner": "PL",
+   "status": "Done",
+   "day": 2,
+   "note": "Bổ sung E26 (SCR011), cột 処理結果 vào E09 (SCR016)"
+  }
+ ]
+}

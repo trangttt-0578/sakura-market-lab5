@@ -1,0 +1,412 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo chấm SWP</title><style>
+:root{--fg:#1d1d1f;--muted:#666;--line:#ddd;--bg:#fff;--accent:#0b5cad;--warn:#fff4d6;--bad:#b3261e;--ok:#1e7d32}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--muted:#aaa;--line:#444;--bg:#18181a;--accent:#7fb3ff;--warn:#3a3214}}
+body{font:14px/1.55 system-ui,"Noto Sans JP","Segoe UI",sans-serif;color:var(--fg);background:var(--bg);margin:0;padding:24px 16px;max-width:1200px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;border-bottom:2px solid var(--accent);padding-bottom:4px}
+.meta{color:var(--muted)}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+th{background:rgba(11,92,173,.08)}.num{text-align:right;white-space:nowrap}.small{font-size:12.5px}tr.changed td{background:var(--warn)}
+tr.parent td{color:var(--muted);font-style:italic}tr.total td{font-weight:700}.matrix{width:auto}.matrix td{text-align:center;width:48px}
+.split{color:var(--bad);font-weight:700}.tag{font-size:11px;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:0 6px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.wrap{overflow-x:auto}.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.kpi b{display:block;font-size:20px}</style></head><body>
+<h1>Báo cáo chấm SWP — backlog LAB-5 (Product A)</h1>
+<p class="meta">Skill: <code>skills/swp-scoring</code> · Sinh lúc 2026-11-29T03:20:40.183Z · Nguồn: <code>backlog/backlog-data.mjs</code></p>
+<div class="kpi"><div><b>94</b>issue (kể cả cha)</div><div><b>92</b>issue tính điểm</div>
+<div><b>441</b>SWP</div><div><b>1,866</b>giờ</div><div><b>30</b>issue mẫu</div><div><b>4</b>issue người review sửa</div></div>
+<h2>1. Quy tắc</h2><table class="matrix"><tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr><tr><th>S1</th><td class="">1</td><td class="">2</td><td class="">3</td><td class="">5</td></tr><tr><th>S2</th><td class="">2</td><td class="">3</td><td class="">5</td><td class="">8</td></tr><tr><th>S3</th><td class="">3</td><td class="">5</td><td class="">8</td><td class="split">13</td></tr><tr><th>S4</th><td class="">5</td><td class="">8</td><td class="split">13</td><td class="split">13</td></tr></table>
+<p>Giờ = SWP × 4h × hệ số (1.25 nếu gắn cờ đặc thù), làm tròn lên 0,5h. Issue lá tối đa 8 SWP; 13 = phải tách. Issue cha (in nghiêng) hiện SWP tổng con trong ngoặc và không cộng vào tổng epic.</p>
+<h2>2. Kiểm tra tự động</h2><p class="ok">Không có lỗi: mọi issue có spec căn cứ + lý do chấm; không issue lá nào vượt 8 SWP.</p>
+<h2>3. Issue mẫu cho người review</h2><p class="meta">Dòng tô vàng = người review đã sửa điểm của skill.</p><div class="wrap"><table><thead><tr><th>Issue</th><th>Tiêu đề</th><th>Vì sao chọn</th><th>Skill chấm</th><th>Người chốt</th><th>Lý do</th></tr></thead><tbody><tr class=""><td><b>02-1</b></td><td>user_accounts + user_roles, viết lại RLS theo role người (G-12)</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Đụng RLS của mọi bảng</td></tr><tr class="changed"><td><b>03-2</b></td><td>RPC chuyển trạng thái tư cách FLOW001 T1–T10 (đường khôi phục 許可 ≠ 承認)</td><td>8 SWP — sát ngưỡng phải tách; Ràng buộc đặc thù + C4</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">S2 × C3 → <b>5</b></td>
+      <td>10 transition có SOD là quy tắc nhiều điều kiện (C3), không phải tiền / đồng thời (C4) theo thang của skill</td></tr><tr class=""><td><b>03-6</b></td><td>SCR004 chi tiết tổ chức + lịch sử tư cách + hộp thoại chuyển trạng thái</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Nhiều trạng thái hiển thị theo căn cứ và role</td></tr><tr class=""><td><b>04-2</b></td><td>RPC phiên bản quy tắc FLOW006 (soạn, gửi, duyệt, từ chối, hủy, rollback; RULE-SOD/4PY/TIER)</td><td>8 SWP — sát ngưỡng phải tách; Ràng buộc đặc thù + C4</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Nhiều trạng thái + giới hạn 4 lần/năm</td></tr><tr class=""><td><b>04-4</b></td><td>SCR007 màn phiên bản: form tham số, bảng bậc tỷ lệ, so sánh khác biệt</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Form lớn, nhiều trạng thái</td></tr><tr class=""><td><b>06-2</b></td><td>rpc_confirm_trade (khóa dòng lô, sinh deliveries, chống bấm 2 lần) + 下書き破棄</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Đồng thời + kiểm tra lại toàn bộ</td></tr><tr class=""><td><b>06-4</b></td><td>SCR011 form 相対 ưu tiên bàn phím + vùng kiểm tra trực tiếp</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Luồng nhanh nhất, nhiều trạng thái lỗi</td></tr><tr class=""><td><b>07-2</b></td><td>SCR012 tablet nhập kết quả せり + tab 確認待ち + 不落</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Tablet, 2 vai trò trên 1 màn</td></tr><tr class=""><td><b>08-1</b></td><td>Trigger khóa 業務日 trên 5 bảng + audit blocked_write</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Ngoại lệ cho phiên áp đơn sửa, dễ hở</td></tr><tr class=""><td><b>08-3</b></td><td>Xem trước &amp; áp đơn sửa (preview_correction + rpc_decide_correction)</td><td>Issue cha đã tách — kiểm tách đúng chỗ</td>
+      <td class="num">S3 × C4 → <b>13</b></td>
+      <td class="num">giữ <b>13</b></td>
+      <td>Đồng ý với skill: Tách 4 sub-issue vì SWP 13</td></tr><tr class=""><td><b>08-3a</b></td><td>Áp đơn sửa giá / số lượng: bản đảo + thay thế, chuyển deliveries</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Tiền + số lượng + giao hàng</td></tr><tr class=""><td><b>08-4</b></td><td>MOD001 form đơn sửa dùng chung + SCR014 chi tiết giao dịch</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Form dùng ở 5 màn</td></tr><tr class=""><td><b>08-5</b></td><td>SCR015 danh sách &amp; duyệt đơn sửa (xem trước ảnh hưởng)</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Nhiều trạng thái</td></tr><tr class=""><td><b>09-1</b></td><td>deliveries / delivery_records + quy tắc DEL-QTY + RPC FLOW004</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: 6 loại ngoại lệ ảnh hưởng số lượng khác nhau</td></tr><tr class=""><td><b>09-3</b></td><td>SCR016 tablet giao hàng + ghi ngoại lệ</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Tablet, nhiều trạng thái</td></tr><tr class=""><td><b>10-2</b></td><td>Khóa / mở khóa ngày (5 điều kiện A3, A4 cần batch đã hủy)</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Điều kiện chéo nhiều module</td></tr><tr class=""><td><b>10-3</b></td><td>SCR017 đối chiếu ngày + danh sách chặn khóa</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Màn nghiệp vụ dày</td></tr><tr class=""><td><b>11-2</b></td><td>[奨励金] Gom giao dịch logic (chuỗi origin) + 完納日 trên cả chuỗi</td><td>8 SWP — sát ngưỡng phải tách; Ràng buộc đặc thù + C4</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Chống tính hai lần</td></tr><tr class=""><td><b>11-3</b></td><td>[奨励金] Bậc tỷ lệ (≥ ngưỡng) + hệ số 110/100 + làm tròn xuống một lần</td><td>Ràng buộc đặc thù + C4; S và C lệch nhau</td>
+      <td class="num">S1 × C4 → <b>5</b></td>
+      <td class="num">giữ <b>5</b></td>
+      <td>Đồng ý với skill: Sai 1 yên là sai tiền</td></tr><tr class=""><td><b>11-7</b></td><td>[奨励金] incentive_adjustments: sinh từ đơn sửa khi kỳ gốc đã chốt, gán khi chốt kỳ sau</td><td>8 SWP — sát ngưỡng phải tách; Ràng buộc đặc thù + C4</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Xuyên module đơn sửa</td></tr><tr class=""><td><b>11-10</b></td><td>[奨励金] SCR020 màn tính / chốt</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Bảng lớn + chi tiết giao dịch</td></tr><tr class=""><td><b>13-1</b></td><td>Outbox notifications + worker email, thử lại 3 lần, Critical ≤ 5 phút</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Hạ tầng gửi bền vững</td></tr><tr class=""><td><b>14-1</b></td><td>Hàng đợi offline PWA (ADR-0006 quy ước 1–5)</td><td>Issue cha đã tách — kiểm tách đúng chỗ</td>
+      <td class="num">S3 × C4 → <b>13</b></td>
+      <td class="num">giữ <b>13</b></td>
+      <td>Đồng ý với skill: Tách 3 sub-issue vì SWP 13</td></tr><tr class=""><td><b>14-1a</b></td><td>Service Worker + IndexedDB queue, gửi lại không trùng</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S2 × C4 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Idempotent + mất mạng giữa chừng</td></tr><tr class="changed"><td><b>14-3</b></td><td>Áp offline cho SCR009 / SCR012 / SCR016</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">S3 × C2 → <b>5</b></td>
+      <td>Phần khó (hàng đợi, gửi lại không trùng) đã ở 14-1a/b/c; áp vào 3 màn chỉ còn nối dây → C3 xuống C2</td></tr><tr class=""><td><b>15-3</b></td><td>Wave 2–3: lô, giao dịch, đối chiếu lịch sử</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">giữ <b>8</b></td>
+      <td>Đồng ý với skill: Khối lượng lớn</td></tr><tr class="changed"><td><b>16-1</b></td><td>Khung test hồi quy quy tắc DB (mở rộng verify:db) + ca cho E01–E03</td><td>8 SWP — sát ngưỡng phải tách</td>
+      <td class="num">S3 × C3 → <b>8</b></td>
+      <td class="num">S2 × C3 → <b>5</b></td>
+      <td>Bản gốc ôm test của cả dự án qua nhiều sprint (mơ hồ). Thu hẹp thành khung + ca E01–E03; test của từng RPC nằm trong Định nghĩa xong của chính issue đó</td></tr><tr class=""><td><b>01-1</b></td><td>Dựng môi trường dev/stg/prod (Vercel hnd1 + Supabase Pro Tokyo, bật PITR)</td><td>Epic chưa có mẫu — lấy issue SWP cao nhất</td>
+      <td class="num">S3 × C2 → <b>5</b></td>
+      <td class="num">giữ <b>5</b></td>
+      <td>Đồng ý với skill: Nhiều thành phần hạ tầng nhưng làm theo hướng dẫn chuẩn</td></tr><tr class=""><td><b>05-1</b></td><td>lots to-be + lot_inspections + lot_adjustments, 5 trạng thái lô (G-13, G-14)</td><td>Epic chưa có mẫu — lấy issue SWP cao nhất</td>
+      <td class="num">S2 × C3 → <b>5</b></td>
+      <td class="num">giữ <b>5</b></td>
+      <td>Đồng ý với skill: Đổi schema LAB-2 có dữ liệu</td></tr><tr class=""><td><b>12-1</b></td><td>Khung báo cáo cố định + export_batches + CSV UTF-8 BOM có metadata</td><td>Epic chưa có mẫu — lấy issue SWP cao nhất</td>
+      <td class="num">S2 × C3 → <b>5</b></td>
+      <td class="num">giữ <b>5</b></td>
+      <td>Đồng ý với skill: Khung dùng cho 12 báo cáo</td></tr></tbody></table></div>
+<h2>4. Tổng theo epic</h2><div class="wrap"><table><thead><tr><th>Epic</th><th>Số issue</th><th>Tổng SWP</th><th>Tổng giờ</th><th>Ràng buộc đặc thù</th></tr></thead>
+    <tbody><tr><td><b>E01</b> Nền tảng &amp; môi trường</td><td class="num">6</td>
+    <td class="num">23</td><td class="num">92</td><td></td></tr><tr><td><b>E02</b> Xác thực · tài khoản · role</td><td class="num">4</td>
+    <td class="num">19</td><td class="num">76</td><td></td></tr><tr><td><b>E03</b> Tư cách tham gia 許可 / 承認</td><td class="num">6</td>
+    <td class="num">29</td><td class="num">142</td><td>許可 ≠ 承認 (2 cấp pháp lý)</td></tr><tr><td><b>E04</b> Master · lịch chợ · 業務規程 có phiên bản</td><td class="num">6</td>
+    <td class="num">26</td><td class="num">120</td><td>業務規程 riêng của chợ</td></tr><tr><td><b>E05</b> Lô hàng &amp; 目利き</td><td class="num">5</td>
+    <td class="num">23</td><td class="num">92</td><td>Giữ người ở 目利き</td></tr><tr><td><b>E06</b> 相対取引 (luồng chính)</td><td class="num">6</td>
+    <td class="num">30</td><td class="num">120</td><td>相対 90% giá trị</td></tr><tr><td><b>E07</b> せり — ghi kết quả</td><td class="num">2</td>
+    <td class="num">13</td><td class="num">52</td><td>Chỉ ghi kết quả, không OCR</td></tr><tr><td><b>E08</b> Đơn sửa sau xác nhận &amp; khóa 業務日</td><td class="num">9</td>
+    <td class="num">46</td><td class="num">184</td><td></td></tr><tr><td><b>E09</b> Giao hàng (引渡し)</td><td class="num">4</td>
+    <td class="num">23</td><td class="num">92</td><td></td></tr><tr><td><b>E10</b> Đối chiếu ngày · thanh toán · tranh chấp</td><td class="num">5</td>
+    <td class="num">29</td><td class="num">116</td><td></td></tr><tr><td><b>E11</b> 完納奨励金</td><td class="num">11</td>
+    <td class="num">55</td><td class="num">275</td><td>完納奨励金 (logic nhiều biến)</td></tr><tr><td><b>E12</b> Báo cáo · CSV · liên kết kế toán</td><td class="num">7</td>
+    <td class="num">29</td><td class="num">116</td><td></td></tr><tr><td><b>E13</b> Thông báo · audit · trang chủ · xem từ bên ngoài</td><td class="num">5</td>
+    <td class="num">22</td><td class="num">88</td><td></td></tr><tr><td><b>E14</b> Làm tiếp khi mất mạng (offline)</td><td class="num">7</td>
+    <td class="num">28</td><td class="num">112</td><td></td></tr><tr><td><b>E15</b> Di chuyển dữ liệu</td><td class="num">4</td>
+    <td class="num">21</td><td class="num">89</td><td></td></tr><tr><td><b>E16</b> Chất lượng · NFR · sẵn sàng release</td><td class="num">7</td>
+    <td class="num">25</td><td class="num">100</td><td></td></tr><tr class="total"><td>Tổng</td><td class="num">94</td><td class="num">441</td><td class="num">1,866</td><td></td></tr></tbody></table></div>
+<h2>5. Toàn bộ issue</h2><div class="wrap"><table class="small"><thead><tr><th>Key</th><th>Epic</th><th>Tiêu đề</th><th>S×C</th><th>SWP</th><th>Giờ</th><th>Phụ trách (giả định)</th><th>Sprint</th><th>Spec căn cứ</th></tr></thead><tbody><tr><td>01-1</td><td>E01</td>
+    <td>Dựng môi trường dev/stg/prod (Vercel hnd1 + Supabase Pro Tokyo, bật PITR)</td>
+    <td class="num">S3×C2</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-1 (backend)</td><td class="num">1</td><td>ADR-0002</td></tr><tr><td>01-2</td><td>E01</td>
+    <td>CI trên PR: lint · typecheck · build · verify:db (PGlite)</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-1 (backend)</td><td class="num">1</td><td>ADR-0001</td></tr><tr><td>01-3</td><td>E01</td>
+    <td>Khung migration to-be + quy ước RPC và mã lỗi → thông điệp tiếng Nhật</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">1</td><td>ADR-0001</td></tr><tr><td>01-4</td><td>E01</td>
+    <td>Trigger nền: chặn DELETE trades, audit_logs append-only, log_action chuẩn hóa (G-16)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">1</td><td>ADR-0010, G-16</td></tr><tr><td>01-5</td><td>E01</td>
+    <td>App shell: menu theo role, header 業務日 + trạng thái ngày, banner</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-1 (frontend)</td><td class="num">1</td><td>screen-flow.md</td></tr><tr><td>01-6</td><td>E01</td>
+    <td>Giám sát: uptime 02:00–10:00, cảnh báo lỗi app, notifications.alerted</td>
+    <td class="num">S1×C2</td><td class="num">2</td>
+    <td class="num">8</td><td>BE-1 (backend)</td><td class="num">6</td><td>NFR-OPS-01</td></tr><tr><td>02-1</td><td>E02</td>
+    <td>user_accounts + user_roles, viết lại RLS theo role người (G-12)</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-2 (backend)</td><td class="num">1</td><td>permissions-matrix.md, G-12</td></tr><tr><td>02-2</td><td>E02</td>
+    <td>SCR001 đăng nhập + MFA TOTP + khóa sau 5 lần sai + hết phiên 30 phút (G-20)</td>
+    <td class="num">S3×C2</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-1 (frontend)</td><td class="num">1</td><td>SCR001, NFR-SEC-01/03</td></tr><tr><td>02-3</td><td>E02</td>
+    <td>Route guard theo role và MFA (GUARD-001/002)</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-1 (frontend)</td><td class="num">1</td><td>screen-flow.md § Guard</td></tr><tr><td>02-4</td><td>E02</td>
+    <td>SCR005 quản lý tài khoản / role (không tự cấp quyền cho mình)</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-2 (frontend)</td><td class="num">2</td><td>SCR005, PERM003</td></tr><tr><td>03-1</td><td>E03</td>
+    <td>Bảng qualifications + qualification_events, ràng buộc basis ↔ org_type (G-01, G-02) <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">25</td><td>BE-1 (backend)</td><td class="num">1</td><td>ADR-0004, entities.md</td></tr><tr><td>03-2</td><td>E03</td>
+    <td>RPC chuyển trạng thái tư cách FLOW001 T1–T10 (đường khôi phục 許可 ≠ 承認) <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">25</td><td>BE-1 (backend)</td><td class="num">1</td><td>FLOW001, PERM002</td></tr><tr><td>03-3</td><td>E03</td>
+    <td>Hàm qualification_check() + thông điệp phân biệt 許可 / 承認 / 一時停止 / 再審査 <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">25</td><td>BE-2 (backend)</td><td class="num">1</td><td>BR-PERM-01, ADR-0004</td></tr><tr><td>03-4</td><td>E03</td>
+    <td>Batch 00:05 hết hạn tư cách + 06:00 danh sách sắp hết hạn <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">15</td><td>BE-2 (backend)</td><td class="num">2</td><td>FR-PARTY-03, FLOW001 T3</td></tr><tr><td>03-5</td><td>E03</td>
+    <td>SCR003 danh sách tổ chức, lọc sắp hết hạn</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-2 (frontend)</td><td class="num">2</td><td>SCR003</td></tr><tr><td>03-6</td><td>E03</td>
+    <td>SCR004 chi tiết tổ chức + lịch sử tư cách + hộp thoại chuyển trạng thái <span class="tag">đặc thù</span></td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">40</td><td>FE-2 (frontend)</td><td class="num">1</td><td>SCR004</td></tr><tr><td>04-1</td><td>E04</td>
+    <td>rule_versions + incentive_rate_tiers + rule_for()</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-1 (backend)</td><td class="num">2</td><td>ADR-0005, entities.md</td></tr><tr><td>04-2</td><td>E04</td>
+    <td>RPC phiên bản quy tắc FLOW006 (soạn, gửi, duyệt, từ chối, hủy, rollback; RULE-SOD/4PY/TIER) <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">40</td><td>BE-1 (backend)</td><td class="num">2</td><td>FLOW006</td></tr><tr><td>04-3</td><td>E04</td>
+    <td>Job 00:00 kích hoạt phiên bản đến ngày hiệu lực</td>
+    <td class="num">S1×C2</td><td class="num">2</td>
+    <td class="num">8</td><td>BE-1 (backend)</td><td class="num">2</td><td>FLOW006 R7</td></tr><tr><td>04-4</td><td>E04</td>
+    <td>SCR007 màn phiên bản: form tham số, bảng bậc tỷ lệ, so sánh khác biệt <span class="tag">đặc thù</span></td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">40</td><td>FE-1 (frontend)</td><td class="num">2</td><td>SCR007</td></tr><tr><td>04-5</td><td>E04</td>
+    <td>business_days + SCR006 lịch chợ</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-2 (frontend)</td><td class="num">2</td><td>SCR006</td></tr><tr><td>04-6</td><td>E04</td>
+    <td>SCR008 master mặt hàng / hạng / chủ hàng</td>
+    <td class="num">S2×C1</td><td class="num">2</td>
+    <td class="num">8</td><td>FE-2 (frontend)</td><td class="num">3</td><td>SCR008</td></tr><tr><td>05-1</td><td>E05</td>
+    <td>lots to-be + lot_inspections + lot_adjustments, 5 trạng thái lô (G-13, G-14)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">2</td><td>FLOW002, entities.md</td></tr><tr><td>05-2</td><td>E05</td>
+    <td>RPC tạo lô · ghi 目利き · công khai · đổi cách bán</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-2 (backend)</td><td class="num">2</td><td>FLOW002 T1–T6</td></tr><tr><td>05-3</td><td>E05</td>
+    <td>SCR009 tablet nhận lô + 目利き (bản online)</td>
+    <td class="num">S3×C2</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-3 (frontend / tablet)</td><td class="num">2</td><td>SCR009</td></tr><tr><td>05-4</td><td>E05</td>
+    <td>SCR010 danh sách lô + nút 繰越</td>
+    <td class="num">S3×C2</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-3 (frontend / tablet)</td><td class="num">3</td><td>SCR010, FLOW002 § 繰越</td></tr><tr><td>05-5</td><td>E05</td>
+    <td>RPC 繰越 (lô mới + carried_from_lot_id, copy 目利き)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">3</td><td>FLOW002 § 繰越, R-41</td></tr><tr><td>06-1</td><td>E06</td>
+    <td>evaluate_trade to-be (TRD-PERM/TIER/QTY/PRICE/DAY/LIMIT, giờ giao dịch)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-1 (backend)</td><td class="num">3</td><td>SCR011 §6, entities.md</td></tr><tr><td>06-2</td><td>E06</td>
+    <td>rpc_confirm_trade (khóa dòng lô, sinh deliveries, chống bấm 2 lần) + 下書き破棄</td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-1 (backend)</td><td class="num">3</td><td>FLOW003 T2/T8</td></tr><tr><td>06-3</td><td>E06</td>
+    <td>rpc_cancel_trade T6 (chặn khi đã giao hoặc đã có thanh toán)</td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-1 (backend)</td><td class="num">3</td><td>FLOW003 T6</td></tr><tr><td>06-4</td><td>E06</td>
+    <td>SCR011 form 相対 ưu tiên bàn phím + vùng kiểm tra trực tiếp</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>FE-1 (frontend)</td><td class="num">3</td><td>SCR011</td></tr><tr><td>06-5</td><td>E06</td>
+    <td>SCR013 danh sách giao dịch (ẩn bản đảo, tỷ trọng 相対 / せり)</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-2 (frontend)</td><td class="num">3</td><td>SCR013</td></tr><tr><td>06-6</td><td>E06</td>
+    <td>TRD-LIMIT 参加上限 theo ngày (advisory lock theo bên mua)</td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-2 (backend)</td><td class="num">3</td><td>A-10, TRD-LIMIT</td></tr><tr><td>07-1</td><td>E07</td>
+    <td>RPC nộp / xác nhận / trả kết quả せり (2 người, giờ seri_start–seri_end)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">3</td><td>FLOW003 T3–T5, ADR-0009</td></tr><tr><td>07-2</td><td>E07</td>
+    <td>SCR012 tablet nhập kết quả せり + tab 確認待ち + 不落</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>FE-3 (frontend / tablet)</td><td class="num">4</td><td>SCR012</td></tr><tr><td>08-1</td><td>E08</td>
+    <td>Trigger khóa 業務日 trên 5 bảng + audit blocked_write</td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-1 (backend)</td><td class="num">2</td><td>ADR-0003 §4, BR-CLOSE-01</td></tr><tr><td>08-2</td><td>E08</td>
+    <td>correction_requests + correction_request_events + COR-ONE-OPEN</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-2 (backend)</td><td class="num">4</td><td>entities.md</td></tr><tr class="parent"><td>08-3</td><td>E08</td>
+    <td>Xem trước &amp; áp đơn sửa (preview_correction + rpc_decide_correction)</td>
+    <td class="num">S3×C4</td><td class="num">(19)</td>
+    <td class="num">76</td><td>BE-1 (backend)</td><td class="num">4</td><td>FLOW003b, SCR015</td></tr><tr><td>08-3a</td><td>E08</td>
+    <td>↳ Áp đơn sửa giá / số lượng: bản đảo + thay thế, chuyển deliveries</td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-1 (backend)</td><td class="num">4</td><td>FLOW003 bảng áp đơn sửa</td></tr><tr><td>08-3b</td><td>E08</td>
+    <td>↳ Hủy toàn bộ sau khóa (chỉ sinh bản đảo)</td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-1 (backend)</td><td class="num">4</td><td>FLOW003 bảng áp đơn sửa</td></tr><tr><td>08-3c</td><td>E08</td>
+    <td>↳ Áp đơn sửa cho lô / 目利き / lần giao / dòng đối chiếu</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">4</td><td>FLOW003 bảng áp đơn sửa</td></tr><tr><td>08-3d</td><td>E08</td>
+    <td>↳ preview_token chống duyệt theo bản xem trước đã cũ</td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">12</td><td>BE-1 (backend)</td><td class="num">4</td><td>SCR015 Implementation Mapping</td></tr><tr><td>08-4</td><td>E08</td>
+    <td>MOD001 form đơn sửa dùng chung + SCR014 chi tiết giao dịch</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>FE-1 (frontend)</td><td class="num">4</td><td>SCR014, MOD001</td></tr><tr><td>08-5</td><td>E08</td>
+    <td>SCR015 danh sách &amp; duyệt đơn sửa (xem trước ảnh hưởng)</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>FE-2 (frontend)</td><td class="num">4</td><td>SCR015</td></tr><tr><td>09-1</td><td>E09</td>
+    <td>deliveries / delivery_records + quy tắc DEL-QTY + RPC FLOW004</td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-2 (backend)</td><td class="num">4</td><td>FLOW004</td></tr><tr><td>09-2</td><td>E09</td>
+    <td>Đóng ngoại lệ giao hàng (người xác nhận ≠ người ghi, gắn đơn sửa)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">4</td><td>FLOW004 T6, PERM017</td></tr><tr><td>09-3</td><td>E09</td>
+    <td>SCR016 tablet giao hàng + ghi ngoại lệ</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>FE-3 (frontend / tablet)</td><td class="num">4</td><td>SCR016</td></tr><tr><td>09-4</td><td>E09</td>
+    <td>Job 15 phút cảnh báo giao hàng treo</td>
+    <td class="num">S1×C2</td><td class="num">2</td>
+    <td class="num">8</td><td>BE-1 (backend)</td><td class="num">5</td><td>FLOW004</td></tr><tr><td>10-1</td><td>E10</td>
+    <td>rpc_start_settlement: tổng hợp đối chiếu ngày + dòng theo bên mua</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-1 (backend)</td><td class="num">4</td><td>FLOW005 A1, FR-SETTLE-01</td></tr><tr><td>10-2</td><td>E10</td>
+    <td>Khóa / mở khóa ngày (5 điều kiện A3, A4 cần batch đã hủy)</td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-1 (backend)</td><td class="num">5</td><td>FLOW005 A3/A4</td></tr><tr><td>10-3</td><td>E10</td>
+    <td>SCR017 đối chiếu ngày + danh sách chặn khóa</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>FE-2 (frontend)</td><td class="num">5</td><td>SCR017</td></tr><tr><td>10-4</td><td>E10</td>
+    <td>Thanh toán FIFO to-be + SCR018 (kế thừa LAB-2)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-1 (frontend)</td><td class="num">5</td><td>SCR018</td></tr><tr><td>10-5</td><td>E10</td>
+    <td>disputes + SCR019 tranh chấp</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-2 (frontend)</td><td class="num">5</td><td>SCR019</td></tr><tr><td>11-1</td><td>E11</td>
+    <td>[奨励金] add_business_days + 支払期日 theo phiên bản ngày giao dịch gốc <span class="tag">đặc thù</span></td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">15</td><td>BE-2 (backend)</td><td class="num">5</td><td>ALG-INC-01 bước 2, A-02</td></tr><tr><td>11-2</td><td>E11</td>
+    <td>[奨励金] Gom giao dịch logic (chuỗi origin) + 完納日 trên cả chuỗi <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">40</td><td>BE-2 (backend)</td><td class="num">5</td><td>ALG-INC-01 bước 1–2, R-01</td></tr><tr><td>11-3</td><td>E11</td>
+    <td>[奨励金] Bậc tỷ lệ (≥ ngưỡng) + hệ số 110/100 + làm tròn xuống một lần <span class="tag">đặc thù</span></td>
+    <td class="num">S1×C4</td><td class="num">5</td>
+    <td class="num">25</td><td>BE-2 (backend)</td><td class="num">5</td><td>ALG-INC-01 bước 4–5, BR-INC-01</td></tr><tr><td>11-4</td><td>E11</td>
+    <td>[奨励金] Trạng thái 保留 chặn chốt (INC-PENDING) <span class="tag">đặc thù</span></td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">15</td><td>BE-2 (backend)</td><td class="num">5</td><td>ALG-INC-01 bước 7</td></tr><tr><td>11-5</td><td>E11</td>
+    <td>[奨励金] rpc_calculate: lượt mới, superseded, lý do từng giao dịch <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">25</td><td>BE-1 (backend)</td><td class="num">6</td><td>FLOW005 C1/C4</td></tr><tr><td>11-6</td><td>E11</td>
+    <td>[奨励金] rpc_approve: người tính ≠ người chốt, không tính lại, kiểm dữ liệu đổi <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">25</td><td>BE-1 (backend)</td><td class="num">6</td><td>FLOW005 C3, R-34</td></tr><tr><td>11-7</td><td>E11</td>
+    <td>[奨励金] incentive_adjustments: sinh từ đơn sửa khi kỳ gốc đã chốt, gán khi chốt kỳ sau <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">40</td><td>BE-1 (backend)</td><td class="num">6</td><td>ALG-INC-01 bước 6b, FR-INC-03</td></tr><tr><td>11-8</td><td>E11</td>
+    <td>[奨励金] Số phải trả không âm, phần âm chuyển kỳ sau <span class="tag">đặc thù</span></td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">15</td><td>BE-2 (backend)</td><td class="num">6</td><td>A-11, R-43</td></tr><tr><td>11-9</td><td>E11</td>
+    <td>[奨励金] Bộ test vector INC-EDGE-01..03 + ca đảo / thay thế / quá hạn (PGlite) <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">25</td><td>QA-1</td><td class="num">5</td><td>C.3 DS-INC-EDGE-01</td></tr><tr><td>11-10</td><td>E11</td>
+    <td>[奨励金] SCR020 màn tính / chốt <span class="tag">đặc thù</span></td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">40</td><td>FE-1 (frontend)</td><td class="num">6</td><td>SCR020</td></tr><tr><td>11-11</td><td>E11</td>
+    <td>[奨励金] Làm rõ công thức với khách (Q-01, Q-02, Q-11) <span class="tag">đặc thù</span></td>
+    <td class="num">S1×C2</td><td class="num">2</td>
+    <td class="num">10</td><td>PL (học viên)</td><td class="num">1</td><td>PREMISE Q-01/Q-02/Q-11</td></tr><tr><td>12-1</td><td>E12</td>
+    <td>Khung báo cáo cố định + export_batches + CSV UTF-8 BOM có metadata</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-1 (backend)</td><td class="num">6</td><td>08-05, export_batches</td></tr><tr><td>12-2</td><td>E12</td>
+    <td>RPT-01..06 (báo cáo ngày)</td>
+    <td class="num">S3×C2</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">6</td><td>compliance §3</td></tr><tr><td>12-3</td><td>E12</td>
+    <td>RPT-07..12 (奨励金, tháng, quy tắc)</td>
+    <td class="num">S3×C2</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">7</td><td>compliance §3</td></tr><tr><td>12-4</td><td>E12</td>
+    <td>Batch báo cáo ngày sau khóa, xong trước 11:00</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-1 (backend)</td><td class="num">6</td><td>FLOW005, FIG-LOAD-01</td></tr><tr><td>12-5</td><td>E12</td>
+    <td>File kế toán IF-ACC-01 + hủy batch (voided)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-1 (backend)</td><td class="num">6</td><td>ADR-0008</td></tr><tr><td>12-6</td><td>E12</td>
+    <td>SCR021 màn báo cáo / CSV</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-2 (frontend)</td><td class="num">7</td><td>screen-list SCR021</td></tr><tr><td>12-7</td><td>E12</td>
+    <td>Làm rõ định dạng CSV kế toán (Q-06) ở buổi họp giao diện</td>
+    <td class="num">S1×C1</td><td class="num">1</td>
+    <td class="num">4</td><td>PL (học viên)</td><td class="num">2</td><td>PREMISE Q-06</td></tr><tr><td>13-1</td><td>E13</td>
+    <td>Outbox notifications + worker email, thử lại 3 lần, Critical ≤ 5 phút</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-2 (backend)</td><td class="num">7</td><td>ADR-0007</td></tr><tr><td>13-2</td><td>E13</td>
+    <td>SCR022 hộp thông báo + cấu hình người nhận</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-3 (frontend / tablet)</td><td class="num">7</td><td>SCR022</td></tr><tr><td>13-3</td><td>E13</td>
+    <td>SCR023 tìm audit log (index + partition theo tháng)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-2 (frontend)</td><td class="num">7</td><td>SCR023, ADR-0010</td></tr><tr><td>13-4</td><td>E13</td>
+    <td>SCR002 trang chủ: thẻ việc cần làm theo role</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-1 (frontend)</td><td class="num">7</td><td>SCR002</td></tr><tr><td>13-5</td><td>E13</td>
+    <td>SCR024 xem từ bên ngoài + RLS theo tổ chức</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-3 (frontend / tablet)</td><td class="num">7</td><td>SCR024, PERM028</td></tr><tr class="parent"><td>14-1</td><td>E14</td>
+    <td>Hàng đợi offline PWA (ADR-0006 quy ước 1–5)</td>
+    <td class="num">S3×C4</td><td class="num">(16)</td>
+    <td class="num">64</td><td>FE-3 (frontend / tablet)</td><td class="num">5</td><td>ADR-0006</td></tr><tr><td>14-1a</td><td>E14</td>
+    <td>↳ Service Worker + IndexedDB queue, gửi lại không trùng</td>
+    <td class="num">S2×C4</td><td class="num">8</td>
+    <td class="num">32</td><td>FE-3 (frontend / tablet)</td><td class="num">5</td><td>ADR-0006 quy ước 1</td></tr><tr><td>14-1b</td><td>E14</td>
+    <td>↳ Thứ tự phụ thuộc lô → 目利き / ảnh (endpoint by-request)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-3 (frontend / tablet)</td><td class="num">5</td><td>ADR-0006 quy ước 2–3</td></tr><tr><td>14-1c</td><td>E14</td>
+    <td>↳ Đăng xuất giữ hàng đợi theo người dùng</td>
+    <td class="num">S1×C3</td><td class="num">3</td>
+    <td class="num">12</td><td>FE-3 (frontend / tablet)</td><td class="num">5</td><td>ADR-0006 quy ước 4</td></tr><tr><td>14-2</td><td>E14</td>
+    <td>DAY_CLOSED → 要対応 → 本日分として再登録</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-3 (frontend / tablet)</td><td class="num">6</td><td>FLOW003 § offline sau khóa</td></tr><tr><td>14-3</td><td>E14</td>
+    <td>Áp offline cho SCR009 / SCR012 / SCR016</td>
+    <td class="num">S3×C2</td><td class="num">5</td>
+    <td class="num">20</td><td>FE-3 (frontend / tablet)</td><td class="num">6</td><td>SCR009, SCR012, SCR016</td></tr><tr><td>14-4</td><td>E14</td>
+    <td>Kịch bản diễn tập liên tục khi mất mạng (NFR-AVL-02)</td>
+    <td class="num">S1×C2</td><td class="num">2</td>
+    <td class="num">8</td><td>QA-1</td><td class="num">7</td><td>NFR-AVL-02</td></tr><tr><td>15-1</td><td>E15</td>
+    <td>Profiling dữ liệu cũ + quy tắc làm sạch (DS-DIRTY-01)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-2 (backend)</td><td class="num">6</td><td>F019</td></tr><tr><td>15-2</td><td>E15</td>
+    <td>Wave 1: tổ chức + tư cách (tách license cũ theo loại) <span class="tag">đặc thù</span></td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">25</td><td>BE-2 (backend)</td><td class="num">6</td><td>F019, ADR-0004</td></tr><tr><td>15-3</td><td>E15</td>
+    <td>Wave 2–3: lô, giao dịch, đối chiếu lịch sử</td>
+    <td class="num">S3×C3</td><td class="num">8</td>
+    <td class="num">32</td><td>BE-2 (backend)</td><td class="num">7</td><td>F019</td></tr><tr><td>15-4</td><td>E15</td>
+    <td>Đối chiếu số dòng / số tiền + tiêu chí rollback (MIG-03/04)</td>
+    <td class="num">S2×C2</td><td class="num">3</td>
+    <td class="num">12</td><td>QA-1</td><td class="num">7</td><td>MIG-03/04</td></tr><tr><td>16-1</td><td>E16</td>
+    <td>Khung test hồi quy quy tắc DB (mở rộng verify:db) + ca cho E01–E03</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>QA-1</td><td class="num">2</td><td>ADR-0001, flows/</td></tr><tr><td>16-2</td><td>E16</td>
+    <td>Load test FIG-LOAD-01 (02:30–05:00)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>QA-1</td><td class="num">7</td><td>NFR-PERF-01/02</td></tr><tr><td>16-3</td><td>E16</td>
+    <td>Diễn tập khôi phục PITR (RTO 4h / RPO 15')</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>BE-1 (backend)</td><td class="num">7</td><td>NFR-AVL-03</td></tr><tr><td>16-4</td><td>E16</td>
+    <td>Test bảo mật: MFA, RLS bên ngoài, tách quyền (SOD)</td>
+    <td class="num">S2×C3</td><td class="num">5</td>
+    <td class="num">20</td><td>QA-1</td><td class="num">7</td><td>NFR-SEC-*</td></tr><tr><td>16-5</td><td>E16</td>
+    <td>Quality gate cho PR: AI review + người review theo checklist</td>
+    <td class="num">S1×C2</td><td class="num">2</td>
+    <td class="num">8</td><td>PL (học viên)</td><td class="num">1</td><td>AI-report LAB-4</td></tr><tr><td>16-6</td><td>E16</td>
+    <td>Bổ sung mã phần tử còn thiếu ở spec LAB-4 (nút 下書き破棄 SCR011, cột 処理結果 SCR016)</td>
+    <td class="num">S1×C1</td><td class="num">1</td>
+    <td class="num">4</td><td>PL (học viên)</td><td class="num">1</td><td>PREMISE.md (LAB-5) dòng P-01</td></tr><tr><td>16-7</td><td>E16</td>
+    <td>Làm rõ spec UI thao tác 繰越 ở SCR010 (LAB-4 chỉ có mô tả ở FLOW002)</td>
+    <td class="num">S1×C2</td><td class="num">2</td>
+    <td class="num">8</td><td>PL (học viên)</td><td class="num">2</td><td>PREMISE.md (LAB-5) dòng P-02</td></tr></tbody></table></div>
+</body></html>

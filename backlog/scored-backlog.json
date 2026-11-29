@@ -1,0 +1,2930 @@
+{
+ "generatedAt": "2026-11-29T03:20:40.183Z",
+ "rule": {
+  "MATRIX": {
+   "1": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "2": [
+    2,
+    3,
+    5,
+    8
+   ],
+   "3": [
+    3,
+    5,
+    8,
+    13
+   ],
+   "4": [
+    5,
+    8,
+    13,
+    13
+   ]
+  },
+  "HOURS_PER_SWP": 4,
+  "DOMAIN_FACTOR": 1.25,
+  "MAX_LEAF_SWP": 8
+ },
+ "rows": [
+  {
+   "key": "01-1",
+   "epic": "E01",
+   "title": "Dựng môi trường dev/stg/prod (Vercel hnd1 + Supabase Pro Tokyo, bật PITR)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 1,
+   "spec": "ADR-0002",
+   "why": "Nhiều thành phần hạ tầng nhưng làm theo hướng dẫn chuẩn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "final": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "01-2",
+   "epic": "E01",
+   "title": "CI trên PR: lint · typecheck · build · verify:db (PGlite)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 1,
+   "spec": "ADR-0001",
+   "why": "Kế thừa script LAB-2, thêm workflow",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "01-3",
+   "epic": "E01",
+   "title": "Khung migration to-be + quy ước RPC và mã lỗi → thông điệp tiếng Nhật",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 1,
+   "spec": "ADR-0001",
+   "why": "Đặt quy ước dùng cho mọi RPC sau này",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "01-4",
+   "epic": "E01",
+   "title": "Trigger nền: chặn DELETE trades, audit_logs append-only, log_action chuẩn hóa (G-16)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 1,
+   "spec": "ADR-0010, G-16",
+   "why": "Bất biến dữ liệu, phải đúng ngay từ đầu",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "01-5",
+   "epic": "E01",
+   "title": "App shell: menu theo role, header 業務日 + trạng thái ngày, banner",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 1,
+   "spec": "screen-flow.md",
+   "why": "Layout dùng chung, logic ít",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "01-6",
+   "epic": "E01",
+   "title": "Giám sát: uptime 02:00–10:00, cảnh báo lỗi app, notifications.alerted",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 6,
+   "spec": "NFR-OPS-01",
+   "why": "Cấu hình dịch vụ có sẵn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "final": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 8,
+   "boardSwp": 2
+  },
+  {
+   "key": "02-1",
+   "epic": "E02",
+   "title": "user_accounts + user_roles, viết lại RLS theo role người (G-12)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 1,
+   "spec": "permissions-matrix.md, G-12",
+   "why": "Đụng RLS của mọi bảng",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "02-2",
+   "epic": "E02",
+   "title": "SCR001 đăng nhập + MFA TOTP + khóa sau 5 lần sai + hết phiên 30 phút (G-20)",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 1,
+   "spec": "SCR001, NFR-SEC-01/03",
+   "why": "UI + hook Auth + bảng đếm",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "final": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "02-3",
+   "epic": "E02",
+   "title": "Route guard theo role và MFA (GUARD-001/002)",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 1,
+   "spec": "screen-flow.md § Guard",
+   "why": "Middleware, ít nhánh",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "02-4",
+   "epic": "E02",
+   "title": "SCR005 quản lý tài khoản / role (không tự cấp quyền cho mình)",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 2,
+   "spec": "SCR005, PERM003",
+   "why": "CRUD + một quy tắc SOD",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "03-1",
+   "epic": "E03",
+   "title": "Bảng qualifications + qualification_events, ràng buộc basis ↔ org_type (G-01, G-02)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 1,
+   "spec": "ADR-0004, entities.md",
+   "why": "Ràng buộc pháp lý vào schema",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "03-2",
+   "epic": "E03",
+   "title": "RPC chuyển trạng thái tư cách FLOW001 T1–T10 (đường khôi phục 許可 ≠ 承認)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 1,
+   "spec": "FLOW001, PERM002",
+   "why": "10 transition, khác nhau theo căn cứ, có SOD",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": "10 transition có SOD là quy tắc nhiều điều kiện (C3), không phải tiền / đồng thời (C4) theo thang của skill",
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "03-3",
+   "epic": "E03",
+   "title": "Hàm qualification_check() + thông điệp phân biệt 許可 / 承認 / 一時停止 / 再審査",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 1,
+   "spec": "BR-PERM-01, ADR-0004",
+   "why": "Dùng ở mọi RPC xác nhận",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "03-4",
+   "epic": "E03",
+   "title": "Batch 00:05 hết hạn tư cách + 06:00 danh sách sắp hết hạn",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 2,
+   "spec": "FR-PARTY-03, FLOW001 T3",
+   "why": "Job định kỳ đơn giản",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 15,
+   "boardSwp": 3
+  },
+  {
+   "key": "03-5",
+   "epic": "E03",
+   "title": "SCR003 danh sách tổ chức, lọc sắp hết hạn",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 2,
+   "spec": "SCR003",
+   "why": "List + filter",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "03-6",
+   "epic": "E03",
+   "title": "SCR004 chi tiết tổ chức + lịch sử tư cách + hộp thoại chuyển trạng thái",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 1,
+   "spec": "SCR004",
+   "why": "Nhiều trạng thái hiển thị theo căn cứ và role",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 40,
+   "boardSwp": 8
+  },
+  {
+   "key": "04-1",
+   "epic": "E04",
+   "title": "rule_versions + incentive_rate_tiers + rule_for()",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 2,
+   "spec": "ADR-0005, entities.md",
+   "why": "Schema + hàm tra cứu",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "04-2",
+   "epic": "E04",
+   "title": "RPC phiên bản quy tắc FLOW006 (soạn, gửi, duyệt, từ chối, hủy, rollback; RULE-SOD/4PY/TIER)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 2,
+   "spec": "FLOW006",
+   "why": "Nhiều trạng thái + giới hạn 4 lần/năm",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 40,
+   "boardSwp": 8
+  },
+  {
+   "key": "04-3",
+   "epic": "E04",
+   "title": "Job 00:00 kích hoạt phiên bản đến ngày hiệu lực",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 2,
+   "spec": "FLOW006 R7",
+   "why": "Một job",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "final": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 8,
+   "boardSwp": 2
+  },
+  {
+   "key": "04-4",
+   "epic": "E04",
+   "title": "SCR007 màn phiên bản: form tham số, bảng bậc tỷ lệ, so sánh khác biệt",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 2,
+   "spec": "SCR007",
+   "why": "Form lớn, nhiều trạng thái",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 40,
+   "boardSwp": 8
+  },
+  {
+   "key": "04-5",
+   "epic": "E04",
+   "title": "business_days + SCR006 lịch chợ",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 2,
+   "spec": "SCR006",
+   "why": "Lịch tháng + một ràng buộc",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "04-6",
+   "epic": "E04",
+   "title": "SCR008 master mặt hàng / hạng / chủ hàng",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 3,
+   "spec": "SCR008",
+   "why": "CRUD đơn giản",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 1,
+    "swp": 2
+   },
+   "final": {
+    "s": 2,
+    "c": 1,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 8,
+   "boardSwp": 2
+  },
+  {
+   "key": "05-1",
+   "epic": "E05",
+   "title": "lots to-be + lot_inspections + lot_adjustments, 5 trạng thái lô (G-13, G-14)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 2,
+   "spec": "FLOW002, entities.md",
+   "why": "Đổi schema LAB-2 có dữ liệu",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "05-2",
+   "epic": "E05",
+   "title": "RPC tạo lô · ghi 目利き · công khai · đổi cách bán",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 2,
+   "spec": "FLOW002 T1–T6",
+   "why": "RPC thẳng, có client_request_id",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "05-3",
+   "epic": "E05",
+   "title": "SCR009 tablet nhận lô + 目利き (bản online)",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 2,
+   "spec": "SCR009",
+   "why": "Tablet, nút lớn, 2 chế độ",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "final": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "05-4",
+   "epic": "E05",
+   "title": "SCR010 danh sách lô + nút 繰越",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 3,
+   "spec": "SCR010, FLOW002 § 繰越",
+   "why": "List nhiều thao tác theo role",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "final": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "05-5",
+   "epic": "E05",
+   "title": "RPC 繰越 (lô mới + carried_from_lot_id, copy 目利き)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 3,
+   "spec": "FLOW002 § 繰越, R-41",
+   "why": "Liên kết chéo ngày đã khóa",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "06-1",
+   "epic": "E06",
+   "title": "evaluate_trade to-be (TRD-PERM/TIER/QTY/PRICE/DAY/LIMIT, giờ giao dịch)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 3,
+   "spec": "SCR011 §6, entities.md",
+   "why": "6 quy tắc, chỉ đọc",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "06-2",
+   "epic": "E06",
+   "title": "rpc_confirm_trade (khóa dòng lô, sinh deliveries, chống bấm 2 lần) + 下書き破棄",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 3,
+   "spec": "FLOW003 T2/T8",
+   "why": "Đồng thời + kiểm tra lại toàn bộ",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "06-3",
+   "epic": "E06",
+   "title": "rpc_cancel_trade T6 (chặn khi đã giao hoặc đã có thanh toán)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 3,
+   "spec": "FLOW003 T6",
+   "why": "Một RPC, nhiều điều kiện chặn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "06-4",
+   "epic": "E06",
+   "title": "SCR011 form 相対 ưu tiên bàn phím + vùng kiểm tra trực tiếp",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 3,
+   "spec": "SCR011",
+   "why": "Luồng nhanh nhất, nhiều trạng thái lỗi",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "06-5",
+   "epic": "E06",
+   "title": "SCR013 danh sách giao dịch (ẩn bản đảo, tỷ trọng 相対 / せり)",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 3,
+   "spec": "SCR013",
+   "why": "List + filter",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "06-6",
+   "epic": "E06",
+   "title": "TRD-LIMIT 参加上限 theo ngày (advisory lock theo bên mua)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 3,
+   "spec": "A-10, TRD-LIMIT",
+   "why": "Cộng dồn trong ngày có tranh chấp đồng thời",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "07-1",
+   "epic": "E07",
+   "title": "RPC nộp / xác nhận / trả kết quả せり (2 người, giờ seri_start–seri_end)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 3,
+   "spec": "FLOW003 T3–T5, ADR-0009",
+   "why": "Quy tắc 2 người",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "07-2",
+   "epic": "E07",
+   "title": "SCR012 tablet nhập kết quả せり + tab 確認待ち + 不落",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 4,
+   "spec": "SCR012",
+   "why": "Tablet, 2 vai trò trên 1 màn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "08-1",
+   "epic": "E08",
+   "title": "Trigger khóa 業務日 trên 5 bảng + audit blocked_write",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 2,
+   "spec": "ADR-0003 §4, BR-CLOSE-01",
+   "why": "Ngoại lệ cho phiên áp đơn sửa, dễ hở",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "08-2",
+   "epic": "E08",
+   "title": "correction_requests + correction_request_events + COR-ONE-OPEN",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 4,
+   "spec": "entities.md",
+   "why": "Schema + ràng buộc",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "08-3",
+   "epic": "E08",
+   "title": "Xem trước & áp đơn sửa (preview_correction + rpc_decide_correction)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 4,
+   "spec": "FLOW003b, SCR015",
+   "why": "Tách 4 sub-issue vì SWP 13",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 4,
+    "swp": 13
+   },
+   "final": {
+    "s": 3,
+    "c": 4,
+    "swp": 13
+   },
+   "override": null,
+   "isParent": true,
+   "rollupSwp": 19,
+   "countsInTotal": false,
+   "hours": 76,
+   "boardSwp": 19
+  },
+  {
+   "key": "08-3a",
+   "epic": "E08",
+   "title": "Áp đơn sửa giá / số lượng: bản đảo + thay thế, chuyển deliveries",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 4,
+   "spec": "FLOW003 bảng áp đơn sửa",
+   "why": "Tiền + số lượng + giao hàng",
+   "domain": false,
+   "parent": "08-3",
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "08-3b",
+   "epic": "E08",
+   "title": "Hủy toàn bộ sau khóa (chỉ sinh bản đảo)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 4,
+   "spec": "FLOW003 bảng áp đơn sửa",
+   "why": "Nhánh riêng",
+   "domain": false,
+   "parent": "08-3",
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "08-3c",
+   "epic": "E08",
+   "title": "Áp đơn sửa cho lô / 目利き / lần giao / dòng đối chiếu",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 4,
+   "spec": "FLOW003 bảng áp đơn sửa",
+   "why": "4 loại đối tượng",
+   "domain": false,
+   "parent": "08-3",
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "08-3d",
+   "epic": "E08",
+   "title": "preview_token chống duyệt theo bản xem trước đã cũ",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 4,
+   "spec": "SCR015 Implementation Mapping",
+   "why": "Hash trạng thái",
+   "domain": false,
+   "parent": "08-3",
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "08-4",
+   "epic": "E08",
+   "title": "MOD001 form đơn sửa dùng chung + SCR014 chi tiết giao dịch",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 4,
+   "spec": "SCR014, MOD001",
+   "why": "Form dùng ở 5 màn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "08-5",
+   "epic": "E08",
+   "title": "SCR015 danh sách & duyệt đơn sửa (xem trước ảnh hưởng)",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 4,
+   "spec": "SCR015",
+   "why": "Nhiều trạng thái",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "09-1",
+   "epic": "E09",
+   "title": "deliveries / delivery_records + quy tắc DEL-QTY + RPC FLOW004",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 4,
+   "spec": "FLOW004",
+   "why": "6 loại ngoại lệ ảnh hưởng số lượng khác nhau",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "09-2",
+   "epic": "E09",
+   "title": "Đóng ngoại lệ giao hàng (người xác nhận ≠ người ghi, gắn đơn sửa)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 4,
+   "spec": "FLOW004 T6, PERM017",
+   "why": "SOD + liên kết đơn sửa",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "09-3",
+   "epic": "E09",
+   "title": "SCR016 tablet giao hàng + ghi ngoại lệ",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 4,
+   "spec": "SCR016",
+   "why": "Tablet, nhiều trạng thái",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "09-4",
+   "epic": "E09",
+   "title": "Job 15 phút cảnh báo giao hàng treo",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 5,
+   "spec": "FLOW004",
+   "why": "Job",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "final": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 8,
+   "boardSwp": 2
+  },
+  {
+   "key": "10-1",
+   "epic": "E10",
+   "title": "rpc_start_settlement: tổng hợp đối chiếu ngày + dòng theo bên mua",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 4,
+   "spec": "FLOW005 A1, FR-SETTLE-01",
+   "why": "Tổng hợp nhiều nguồn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "10-2",
+   "epic": "E10",
+   "title": "Khóa / mở khóa ngày (5 điều kiện A3, A4 cần batch đã hủy)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 5,
+   "spec": "FLOW005 A3/A4",
+   "why": "Điều kiện chéo nhiều module",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "10-3",
+   "epic": "E10",
+   "title": "SCR017 đối chiếu ngày + danh sách chặn khóa",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 5,
+   "spec": "SCR017",
+   "why": "Màn nghiệp vụ dày",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "10-4",
+   "epic": "E10",
+   "title": "Thanh toán FIFO to-be + SCR018 (kế thừa LAB-2)",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 5,
+   "spec": "SCR018",
+   "why": "Đã có prototype",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": "Skill coi là kế thừa LAB-2 (C2) nhưng to-be phân bổ theo cả chuỗi gốc → thay thế và quyết định 完納日 của 奨励金 → C3. Skill bỏ sót liên kết với E11",
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "10-5",
+   "epic": "E10",
+   "title": "disputes + SCR019 tranh chấp",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 5,
+   "spec": "SCR019",
+   "why": "CRUD + SLA",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "11-1",
+   "epic": "E11",
+   "title": "[奨励金] add_business_days + 支払期日 theo phiên bản ngày giao dịch gốc",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 5,
+   "spec": "ALG-INC-01 bước 2, A-02",
+   "why": "Ranh giới 休市日",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 15,
+   "boardSwp": 3
+  },
+  {
+   "key": "11-2",
+   "epic": "E11",
+   "title": "[奨励金] Gom giao dịch logic (chuỗi origin) + 完納日 trên cả chuỗi",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 5,
+   "spec": "ALG-INC-01 bước 1–2, R-01",
+   "why": "Chống tính hai lần",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 40,
+   "boardSwp": 8
+  },
+  {
+   "key": "11-3",
+   "epic": "E11",
+   "title": "[奨励金] Bậc tỷ lệ (≥ ngưỡng) + hệ số 110/100 + làm tròn xuống một lần",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 5,
+   "spec": "ALG-INC-01 bước 4–5, BR-INC-01",
+   "why": "Sai 1 yên là sai tiền",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 4,
+    "swp": 5
+   },
+   "final": {
+    "s": 1,
+    "c": 4,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "11-4",
+   "epic": "E11",
+   "title": "[奨励金] Trạng thái 保留 chặn chốt (INC-PENDING)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 5,
+   "spec": "ALG-INC-01 bước 7",
+   "why": "Phụ thuộc ngày hiện tại",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 15,
+   "boardSwp": 3
+  },
+  {
+   "key": "11-5",
+   "epic": "E11",
+   "title": "[奨励金] rpc_calculate: lượt mới, superseded, lý do từng giao dịch",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 6,
+   "spec": "FLOW005 C1/C4",
+   "why": "Ghi kết quả + lịch sử",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "11-6",
+   "epic": "E11",
+   "title": "[奨励金] rpc_approve: người tính ≠ người chốt, không tính lại, kiểm dữ liệu đổi",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 6,
+   "spec": "FLOW005 C3, R-34",
+   "why": "Sửa lỗi SOD của LAB-2",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "11-7",
+   "epic": "E11",
+   "title": "[奨励金] incentive_adjustments: sinh từ đơn sửa khi kỳ gốc đã chốt, gán khi chốt kỳ sau",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 6,
+   "spec": "ALG-INC-01 bước 6b, FR-INC-03",
+   "why": "Xuyên module đơn sửa",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 40,
+   "boardSwp": 8
+  },
+  {
+   "key": "11-8",
+   "epic": "E11",
+   "title": "[奨励金] Số phải trả không âm, phần âm chuyển kỳ sau",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 6,
+   "spec": "A-11, R-43",
+   "why": "Một quy tắc nhưng ảnh hưởng tiền",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 15,
+   "boardSwp": 3
+  },
+  {
+   "key": "11-9",
+   "epic": "E11",
+   "title": "[奨励金] Bộ test vector INC-EDGE-01..03 + ca đảo / thay thế / quá hạn (PGlite)",
+   "owner": "QA-1",
+   "ownerLabel": "QA-1",
+   "sprint": 5,
+   "spec": "C.3 DS-INC-EDGE-01",
+   "why": "Test chấp nhận của khách",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "11-10",
+   "epic": "E11",
+   "title": "[奨励金] SCR020 màn tính / chốt",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 6,
+   "spec": "SCR020",
+   "why": "Bảng lớn + chi tiết giao dịch",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 40,
+   "boardSwp": 8
+  },
+  {
+   "key": "11-11",
+   "epic": "E11",
+   "title": "[奨励金] Làm rõ công thức với khách (Q-01, Q-02, Q-11)",
+   "owner": "PL",
+   "ownerLabel": "PL (học viên)",
+   "sprint": 1,
+   "spec": "PREMISE Q-01/Q-02/Q-11",
+   "why": "Chặn 11-3",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "final": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 10,
+   "boardSwp": 2
+  },
+  {
+   "key": "12-1",
+   "epic": "E12",
+   "title": "Khung báo cáo cố định + export_batches + CSV UTF-8 BOM có metadata",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 6,
+   "spec": "08-05, export_batches",
+   "why": "Khung dùng cho 12 báo cáo",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "12-2",
+   "epic": "E12",
+   "title": "RPT-01..06 (báo cáo ngày)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 6,
+   "spec": "compliance §3",
+   "why": "6 truy vấn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "final": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "12-3",
+   "epic": "E12",
+   "title": "RPT-07..12 (奨励金, tháng, quy tắc)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 7,
+   "spec": "compliance §3",
+   "why": "6 truy vấn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "final": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "12-4",
+   "epic": "E12",
+   "title": "Batch báo cáo ngày sau khóa, xong trước 11:00",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 6,
+   "spec": "FLOW005, FIG-LOAD-01",
+   "why": "Thời hạn cứng",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "12-5",
+   "epic": "E12",
+   "title": "File kế toán IF-ACC-01 + hủy batch (voided)",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 6,
+   "spec": "ADR-0008",
+   "why": "Định dạng chờ Q-06",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "12-6",
+   "epic": "E12",
+   "title": "SCR021 màn báo cáo / CSV",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 7,
+   "spec": "screen-list SCR021",
+   "why": "List + tải file",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "12-7",
+   "epic": "E12",
+   "title": "Làm rõ định dạng CSV kế toán (Q-06) ở buổi họp giao diện",
+   "owner": "PL",
+   "ownerLabel": "PL (học viên)",
+   "sprint": 2,
+   "spec": "PREMISE Q-06",
+   "why": "Chặn 12-5",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 1,
+    "swp": 1
+   },
+   "final": {
+    "s": 1,
+    "c": 1,
+    "swp": 1
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 4,
+   "boardSwp": 1
+  },
+  {
+   "key": "13-1",
+   "epic": "E13",
+   "title": "Outbox notifications + worker email, thử lại 3 lần, Critical ≤ 5 phút",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 7,
+   "spec": "ADR-0007",
+   "why": "Hạ tầng gửi bền vững",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "13-2",
+   "epic": "E13",
+   "title": "SCR022 hộp thông báo + cấu hình người nhận",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 7,
+   "spec": "SCR022",
+   "why": "List + form",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "13-3",
+   "epic": "E13",
+   "title": "SCR023 tìm audit log (index + partition theo tháng)",
+   "owner": "FE-2",
+   "ownerLabel": "FE-2 (frontend)",
+   "sprint": 7,
+   "spec": "SCR023, ADR-0010",
+   "why": "Hiệu năng p95 ≤ 2s",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "13-4",
+   "epic": "E13",
+   "title": "SCR002 trang chủ: thẻ việc cần làm theo role",
+   "owner": "FE-1",
+   "ownerLabel": "FE-1 (frontend)",
+   "sprint": 7,
+   "spec": "SCR002",
+   "why": "Nhiều truy vấn đếm",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "13-5",
+   "epic": "E13",
+   "title": "SCR024 xem từ bên ngoài + RLS theo tổ chức",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 7,
+   "spec": "SCR024, PERM028",
+   "why": "Chỉ đọc",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "14-1",
+   "epic": "E14",
+   "title": "Hàng đợi offline PWA (ADR-0006 quy ước 1–5)",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 5,
+   "spec": "ADR-0006",
+   "why": "Tách 3 sub-issue vì SWP 13",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 4,
+    "swp": 13
+   },
+   "final": {
+    "s": 3,
+    "c": 4,
+    "swp": 13
+   },
+   "override": null,
+   "isParent": true,
+   "rollupSwp": 16,
+   "countsInTotal": false,
+   "hours": 64,
+   "boardSwp": 16
+  },
+  {
+   "key": "14-1a",
+   "epic": "E14",
+   "title": "Service Worker + IndexedDB queue, gửi lại không trùng",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 5,
+   "spec": "ADR-0006 quy ước 1",
+   "why": "Idempotent + mất mạng giữa chừng",
+   "domain": false,
+   "parent": "14-1",
+   "skill": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 4,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "14-1b",
+   "epic": "E14",
+   "title": "Thứ tự phụ thuộc lô → 目利き / ảnh (endpoint by-request)",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 5,
+   "spec": "ADR-0006 quy ước 2–3",
+   "why": "Phụ thuộc giữa bản ghi",
+   "domain": false,
+   "parent": "14-1",
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "14-1c",
+   "epic": "E14",
+   "title": "Đăng xuất giữ hàng đợi theo người dùng",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 5,
+   "spec": "ADR-0006 quy ước 4",
+   "why": "Tách dữ liệu theo user",
+   "domain": false,
+   "parent": "14-1",
+   "skill": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "final": {
+    "s": 1,
+    "c": 3,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "14-2",
+   "epic": "E14",
+   "title": "DAY_CLOSED → 要対応 → 本日分として再登録",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 6,
+   "spec": "FLOW003 § offline sau khóa",
+   "why": "Xử lý xung đột",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "14-3",
+   "epic": "E14",
+   "title": "Áp offline cho SCR009 / SCR012 / SCR016",
+   "owner": "FE-3",
+   "ownerLabel": "FE-3 (frontend / tablet)",
+   "sprint": 6,
+   "spec": "SCR009, SCR012, SCR016",
+   "why": "3 màn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 2,
+    "swp": 5
+   },
+   "override": "Phần khó (hàng đợi, gửi lại không trùng) đã ở 14-1a/b/c; áp vào 3 màn chỉ còn nối dây → C3 xuống C2",
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "14-4",
+   "epic": "E14",
+   "title": "Kịch bản diễn tập liên tục khi mất mạng (NFR-AVL-02)",
+   "owner": "QA-1",
+   "ownerLabel": "QA-1",
+   "sprint": 7,
+   "spec": "NFR-AVL-02",
+   "why": "Tài liệu + chạy thử",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "final": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 8,
+   "boardSwp": 2
+  },
+  {
+   "key": "15-1",
+   "epic": "E15",
+   "title": "Profiling dữ liệu cũ + quy tắc làm sạch (DS-DIRTY-01)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 6,
+   "spec": "F019",
+   "why": "Dữ liệu bẩn chưa biết",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "15-2",
+   "epic": "E15",
+   "title": "Wave 1: tổ chức + tư cách (tách license cũ theo loại)",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 6,
+   "spec": "F019, ADR-0004",
+   "why": "Ánh xạ 許可 / 承認",
+   "domain": true,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 25,
+   "boardSwp": 5
+  },
+  {
+   "key": "15-3",
+   "epic": "E15",
+   "title": "Wave 2–3: lô, giao dịch, đối chiếu lịch sử",
+   "owner": "BE-2",
+   "ownerLabel": "BE-2 (backend)",
+   "sprint": 7,
+   "spec": "F019",
+   "why": "Khối lượng lớn",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 32,
+   "boardSwp": 8
+  },
+  {
+   "key": "15-4",
+   "epic": "E15",
+   "title": "Đối chiếu số dòng / số tiền + tiêu chí rollback (MIG-03/04)",
+   "owner": "QA-1",
+   "ownerLabel": "QA-1",
+   "sprint": 7,
+   "spec": "MIG-03/04",
+   "why": "Script so khớp",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "final": {
+    "s": 2,
+    "c": 2,
+    "swp": 3
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 12,
+   "boardSwp": 3
+  },
+  {
+   "key": "16-1",
+   "epic": "E16",
+   "title": "Khung test hồi quy quy tắc DB (mở rộng verify:db) + ca cho E01–E03",
+   "owner": "QA-1",
+   "ownerLabel": "QA-1",
+   "sprint": 2,
+   "spec": "ADR-0001, flows/",
+   "why": "Nhiều ca, viết dần theo sprint",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 3,
+    "c": 3,
+    "swp": 8
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": "Bản gốc ôm test của cả dự án qua nhiều sprint (mơ hồ). Thu hẹp thành khung + ca E01–E03; test của từng RPC nằm trong Định nghĩa xong của chính issue đó",
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "16-2",
+   "epic": "E16",
+   "title": "Load test FIG-LOAD-01 (02:30–05:00)",
+   "owner": "QA-1",
+   "ownerLabel": "QA-1",
+   "sprint": 7,
+   "spec": "NFR-PERF-01/02",
+   "why": "Kịch bản + dữ liệu 7 năm giả lập",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "16-3",
+   "epic": "E16",
+   "title": "Diễn tập khôi phục PITR (RTO 4h / RPO 15')",
+   "owner": "BE-1",
+   "ownerLabel": "BE-1 (backend)",
+   "sprint": 7,
+   "spec": "NFR-AVL-03",
+   "why": "Runbook + chạy thật",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "16-4",
+   "epic": "E16",
+   "title": "Test bảo mật: MFA, RLS bên ngoài, tách quyền (SOD)",
+   "owner": "QA-1",
+   "ownerLabel": "QA-1",
+   "sprint": 7,
+   "spec": "NFR-SEC-*",
+   "why": "Nhiều role",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "final": {
+    "s": 2,
+    "c": 3,
+    "swp": 5
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 20,
+   "boardSwp": 5
+  },
+  {
+   "key": "16-5",
+   "epic": "E16",
+   "title": "Quality gate cho PR: AI review + người review theo checklist",
+   "owner": "PL",
+   "ownerLabel": "PL (học viên)",
+   "sprint": 1,
+   "spec": "AI-report LAB-4",
+   "why": "Quy trình",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "final": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 8,
+   "boardSwp": 2
+  },
+  {
+   "key": "16-6",
+   "epic": "E16",
+   "title": "Bổ sung mã phần tử còn thiếu ở spec LAB-4 (nút 下書き破棄 SCR011, cột 処理結果 SCR016)",
+   "owner": "PL",
+   "ownerLabel": "PL (học viên)",
+   "sprint": 1,
+   "spec": "PREMISE.md (LAB-5) dòng P-01",
+   "why": "Sửa spec nhỏ",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 1,
+    "swp": 1
+   },
+   "final": {
+    "s": 1,
+    "c": 1,
+    "swp": 1
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 4,
+   "boardSwp": 1
+  },
+  {
+   "key": "16-7",
+   "epic": "E16",
+   "title": "Làm rõ spec UI thao tác 繰越 ở SCR010 (LAB-4 chỉ có mô tả ở FLOW002)",
+   "owner": "PL",
+   "ownerLabel": "PL (học viên)",
+   "sprint": 2,
+   "spec": "PREMISE.md (LAB-5) dòng P-02",
+   "why": "Chặn 05-4",
+   "domain": false,
+   "parent": null,
+   "skill": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "final": {
+    "s": 1,
+    "c": 2,
+    "swp": 2
+   },
+   "override": null,
+   "isParent": false,
+   "countsInTotal": true,
+   "hours": 8,
+   "boardSwp": 2
+  }
+ ],
+ "epicTotals": [
+  {
+   "key": "E01",
+   "name": "Nền tảng & môi trường",
+   "spec": "ADR-0001, ADR-0002, ADR-0010, architecture.md",
+   "constraint": "",
+   "issueCount": 6,
+   "leafCount": 6,
+   "swp": 23,
+   "hours": 92
+  },
+  {
+   "key": "E02",
+   "name": "Xác thực · tài khoản · role",
+   "spec": "F001, SCR001, SCR005, permissions-matrix.md",
+   "constraint": "",
+   "issueCount": 4,
+   "leafCount": 4,
+   "swp": 19,
+   "hours": 76
+  },
+  {
+   "key": "E03",
+   "name": "Tư cách tham gia 許可 / 承認",
+   "spec": "F002, SCR003, SCR004, FLOW001, ADR-0004",
+   "constraint": "許可 ≠ 承認 (2 cấp pháp lý)",
+   "issueCount": 6,
+   "leafCount": 6,
+   "swp": 29,
+   "hours": 142
+  },
+  {
+   "key": "E04",
+   "name": "Master · lịch chợ · 業務規程 có phiên bản",
+   "spec": "F003, F004, SCR006–008, FLOW006, ADR-0005",
+   "constraint": "業務規程 riêng của chợ",
+   "issueCount": 6,
+   "leafCount": 6,
+   "swp": 26,
+   "hours": 120
+  },
+  {
+   "key": "E05",
+   "name": "Lô hàng & 目利き",
+   "spec": "F005, SCR009, SCR010, FLOW002",
+   "constraint": "Giữ người ở 目利き",
+   "issueCount": 5,
+   "leafCount": 5,
+   "swp": 23,
+   "hours": 92
+  },
+  {
+   "key": "E06",
+   "name": "相対取引 (luồng chính)",
+   "spec": "F006, SCR011, SCR013, FLOW003",
+   "constraint": "相対 90% giá trị",
+   "issueCount": 6,
+   "leafCount": 6,
+   "swp": 30,
+   "hours": 120
+  },
+  {
+   "key": "E07",
+   "name": "せり — ghi kết quả",
+   "spec": "F007, SCR012, ADR-0009",
+   "constraint": "Chỉ ghi kết quả, không OCR",
+   "issueCount": 2,
+   "leafCount": 2,
+   "swp": 13,
+   "hours": 52
+  },
+  {
+   "key": "E08",
+   "name": "Đơn sửa sau xác nhận & khóa 業務日",
+   "spec": "F008, SCR014, SCR015, MOD001, FLOW003b, ADR-0003",
+   "constraint": "",
+   "issueCount": 9,
+   "leafCount": 8,
+   "swp": 46,
+   "hours": 184
+  },
+  {
+   "key": "E09",
+   "name": "Giao hàng (引渡し)",
+   "spec": "F009, SCR016, FLOW004",
+   "constraint": "",
+   "issueCount": 4,
+   "leafCount": 4,
+   "swp": 23,
+   "hours": 92
+  },
+  {
+   "key": "E10",
+   "name": "Đối chiếu ngày · thanh toán · tranh chấp",
+   "spec": "F010, F011, SCR017–019, FLOW005",
+   "constraint": "",
+   "issueCount": 5,
+   "leafCount": 5,
+   "swp": 29,
+   "hours": 116
+  },
+  {
+   "key": "E11",
+   "name": "完納奨励金",
+   "spec": "F012, SCR020, FLOW005 ALG-INC-01",
+   "constraint": "完納奨励金 (logic nhiều biến)",
+   "issueCount": 11,
+   "leafCount": 11,
+   "swp": 55,
+   "hours": 275
+  },
+  {
+   "key": "E12",
+   "name": "Báo cáo · CSV · liên kết kế toán",
+   "spec": "F013, SCR021, rfp-compliance-matrix §3, ADR-0008",
+   "constraint": "",
+   "issueCount": 7,
+   "leafCount": 7,
+   "swp": 29,
+   "hours": 116
+  },
+  {
+   "key": "E13",
+   "name": "Thông báo · audit · trang chủ · xem từ bên ngoài",
+   "spec": "F014–F017, SCR002, SCR022–024, ADR-0007",
+   "constraint": "",
+   "issueCount": 5,
+   "leafCount": 5,
+   "swp": 22,
+   "hours": 88
+  },
+  {
+   "key": "E14",
+   "name": "Làm tiếp khi mất mạng (offline)",
+   "spec": "F018, ADR-0006",
+   "constraint": "",
+   "issueCount": 7,
+   "leafCount": 6,
+   "swp": 28,
+   "hours": 112
+  },
+  {
+   "key": "E15",
+   "name": "Di chuyển dữ liệu",
+   "spec": "F019",
+   "constraint": "",
+   "issueCount": 4,
+   "leafCount": 4,
+   "swp": 21,
+   "hours": 89
+  },
+  {
+   "key": "E16",
+   "name": "Chất lượng · NFR · sẵn sàng release",
+   "spec": "architecture.md § NFR, compliance §4",
+   "constraint": "",
+   "issueCount": 7,
+   "leafCount": 7,
+   "swp": 25,
+   "hours": 100
+  }
+ ],
+ "totals": {
+  "swp": 441,
+  "hours": 1866
+ },
+ "problems": [],
+ "sample": [
+  {
+   "key": "02-1",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "03-2",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách",
+    "Ràng buộc đặc thù + C4"
+   ]
+  },
+  {
+   "key": "03-6",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "04-2",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách",
+    "Ràng buộc đặc thù + C4"
+   ]
+  },
+  {
+   "key": "04-4",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "06-2",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "06-4",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "07-2",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "08-1",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "08-3",
+   "reasons": [
+    "Issue cha đã tách — kiểm tách đúng chỗ"
+   ]
+  },
+  {
+   "key": "08-3a",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "08-4",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "08-5",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "09-1",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "09-3",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "10-2",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "10-3",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "11-2",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách",
+    "Ràng buộc đặc thù + C4"
+   ]
+  },
+  {
+   "key": "11-3",
+   "reasons": [
+    "Ràng buộc đặc thù + C4",
+    "S và C lệch nhau"
+   ]
+  },
+  {
+   "key": "11-7",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách",
+    "Ràng buộc đặc thù + C4"
+   ]
+  },
+  {
+   "key": "11-10",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "13-1",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "14-1",
+   "reasons": [
+    "Issue cha đã tách — kiểm tách đúng chỗ"
+   ]
+  },
+  {
+   "key": "14-1a",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "14-3",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "15-3",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "16-1",
+   "reasons": [
+    "8 SWP — sát ngưỡng phải tách"
+   ]
+  },
+  {
+   "key": "01-1",
+   "reasons": [
+    "Epic chưa có mẫu — lấy issue SWP cao nhất"
+   ]
+  },
+  {
+   "key": "05-1",
+   "reasons": [
+    "Epic chưa có mẫu — lấy issue SWP cao nhất"
+   ]
+  },
+  {
+   "key": "12-1",
+   "reasons": [
+    "Epic chưa có mẫu — lấy issue SWP cao nhất"
+   ]
+  }
+ ]
+}
