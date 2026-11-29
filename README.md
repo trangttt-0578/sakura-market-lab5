@@ -16,7 +16,7 @@
 | Báo cáo HTML chấm SWP (trong repo) | [`reports/swp-report.html`](reports/swp-report.html) · xem trực tiếp: https://trangttt-0578.github.io/sakura-market-lab5/reports/swp-report.html |
 | Burndown Sprint 1 | [`reports/sprint-1-burndown.svg`](reports/sprint-1-burndown.svg) |
 
-Kiểm tra truy cập không đăng nhập (2026-11-29, gọi không kèm token): repo, Project (public) và 2 trang trên GitHub Pages đều trả về 200. Đã mở thử bằng cửa sổ ẩn danh: INCOGNITO_CHECK
+Kiểm tra truy cập không đăng nhập (2026-11-29, gọi không kèm token): repo, Project (public) và 2 trang trên GitHub Pages đều trả về 200. Học viên đã mở thử repo, Project và trang HTML bằng cửa sổ ẩn danh (2026-11-29): xem được, không cần đăng nhập. Project có 2 view: bảng (View 1) và Board theo Status (View 2).
 
 ## Cấu trúc repo
 | File / thư mục | Nội dung |
