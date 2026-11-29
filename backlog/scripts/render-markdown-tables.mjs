@@ -28,12 +28,26 @@ const LAB1 = [
   ["(mới) Di chuyển dữ liệu", 0, ["E15"], "LAB-1 tính trong 移行 ngoài chế tạo; LAB-5 đưa vào backlog"],
 ];
 
+// Phần spec LAB-4 của từng epic chưa thành issue, kèm lý do
+const NOT_ISSUE = {
+  E01: "Router 4G dự phòng (kiến nghị ở ADR-0006) — hạ tầng phía khách, không phải phần mềm",
+  E02: "Tự đặt lại mật khẩu qua email — LAB-4 SCR001 đã chốt không có trong baseline (SYS_ADMIN cấp lại)",
+  E03: "Điều kiện 解除 có cấu trúc (hạn mức tạm thời) — FLOW001 để mặc định là text; chưa cần",
+  E06: "予約相対 (OPT-02) — ngoài baseline, RFP không yêu cầu",
+  E07: "Lịch phiên せり, bảng tiến độ — LAB-4 đã bỏ (せり 10%)",
+  E11: "PDF 計算書 / 返還インボイス (OPT-04) — không có trong 12 báo cáo bắt buộc",
+  E12: "Trang công bố kết quả (OPT-03, chờ Q-07); gửi file kế toán tự động (SFTP/API) — chờ buổi họp giao diện",
+  E13: "仲卸商品掲載・買出人注文 (OPT-01) — SCOPE-OUT-04",
+  E15: "Số hóa sổ giấy cũ — RFP 10-01 không yêu cầu; chỉ migrate dữ liệu điện tử",
+  E16: "UAT 6 tuần, đào tạo, hypercare 30 ngày — ngoài chế tạo (PREMISE L5-A6)",
+};
+
 const tables = {
   "epic-map": table(["Spec LAB-4", "Epic trên Project", "Ghi chú"], epicTotals.map((e) =>
     [e.spec, `${num(e.key)} — ${e.key} ${e.name}`, e.constraint ? `**Ràng buộc đặc thù:** ${e.constraint}` : ""])),
 
-  "spec-issue": table(["Spec", "Epic", "Issue / sub-issue"], epicTotals.map((e) => [e.spec, `${num(e.key)} ${e.key}`,
-    rows.filter((r) => r.epic === e.key).map((r) => (r.parent ? "↳ " : "") + issueRef(r)).join(", ")])),
+  "spec-issue": table(["Spec", "Epic", "Issue / sub-issue", "Phần spec chưa thành issue và vì sao"], epicTotals.map((e) => [e.spec, `${num(e.key)} ${e.key}`,
+    rows.filter((r) => r.epic === e.key).map((r) => (r.parent ? "↳ " : "") + issueRef(r)).join(", "), NOT_ISSUE[e.key] || "Không có — toàn bộ spec đã thành issue"])),
 
   "domain": table(["Ràng buộc", "Issue", "Vì sao tách riêng"], rows.filter((r) => r.domain).map((r) =>
     [epicTotals.find((e) => e.key === r.epic).constraint, `${issueRef(r)} ${r.title.replace(/^\[奨励金\] /, "")}`, r.why])),

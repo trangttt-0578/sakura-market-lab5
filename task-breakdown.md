@@ -26,35 +26,34 @@ Nguồn dữ liệu duy nhất: [`backlog/backlog-data.mjs`](backlog/backlog-dat
 ## 2. Spec → issue
 
 <!-- TABLE:spec-issue -->
-| Spec | Epic | Issue / sub-issue |
-|---|---|---|
-| ADR-0001, ADR-0002, ADR-0010, architecture.md | #1 E01 | #17 01-1, #18 01-2, #19 01-3, #20 01-4, #21 01-5, #22 01-6 |
-| F001, SCR001, SCR005, permissions-matrix.md | #2 E02 | #23 02-1, #24 02-2, #25 02-3, #26 02-4 |
-| F002, SCR003, SCR004, FLOW001, ADR-0004 | #3 E03 | #27 03-1, #28 03-2, #29 03-3, #30 03-4, #31 03-5, #32 03-6 |
-| F003, F004, SCR006–008, FLOW006, ADR-0005 | #4 E04 | #33 04-1, #34 04-2, #35 04-3, #36 04-4, #37 04-5, #38 04-6 |
-| F005, SCR009, SCR010, FLOW002 | #5 E05 | #39 05-1, #40 05-2, #41 05-3, #42 05-4, #43 05-5 |
-| F006, SCR011, SCR013, FLOW003 | #6 E06 | #44 06-1, #45 06-2, #46 06-3, #47 06-4, #48 06-5, #49 06-6 |
-| F007, SCR012, ADR-0009 | #7 E07 | #50 07-1, #51 07-2 |
-| F008, SCR014, SCR015, MOD001, FLOW003b, ADR-0003 | #8 E08 | #52 08-1, #53 08-2, #54 08-3, ↳ #55 08-3a, ↳ #56 08-3b, ↳ #57 08-3c, ↳ #58 08-3d, #59 08-4, #60 08-5 |
-| F009, SCR016, FLOW004 | #9 E09 | #61 09-1, #62 09-2, #63 09-3, #64 09-4 |
-| F010, F011, SCR017–019, FLOW005 | #10 E10 | #65 10-1, #66 10-2, #67 10-3, #68 10-4, #69 10-5 |
-| F012, SCR020, FLOW005 ALG-INC-01 | #11 E11 | #70 11-1, #71 11-2, #72 11-3, #73 11-4, #74 11-5, #75 11-6, #76 11-7, #77 11-8, #78 11-9, #79 11-10, #80 11-11 |
-| F013, SCR021, rfp-compliance-matrix §3, ADR-0008 | #12 E12 | #81 12-1, #82 12-2, #83 12-3, #84 12-4, #85 12-5, #86 12-6, #87 12-7 |
-| F014–F017, SCR002, SCR022–024, ADR-0007 | #13 E13 | #88 13-1, #89 13-2, #90 13-3, #91 13-4, #92 13-5 |
-| F018, ADR-0006 | #14 E14 | #93 14-1, ↳ #94 14-1a, ↳ #95 14-1b, ↳ #96 14-1c, #97 14-2, #98 14-3, #99 14-4 |
-| F019 | #15 E15 | #100 15-1, #101 15-2, #102 15-3, #103 15-4 |
-| architecture.md § NFR, compliance §4 | #16 E16 | #104 16-1, #105 16-2, #106 16-3, #107 16-4, #108 16-5, #109 16-6, #110 16-7 |
+| Spec | Epic | Issue / sub-issue | Phần spec chưa thành issue và vì sao |
+|---|---|---|---|
+| ADR-0001, ADR-0002, ADR-0010, architecture.md | #1 E01 | #17 01-1, #18 01-2, #19 01-3, #20 01-4, #21 01-5, #22 01-6 | Router 4G dự phòng (kiến nghị ở ADR-0006) — hạ tầng phía khách, không phải phần mềm |
+| F001, SCR001, SCR005, permissions-matrix.md | #2 E02 | #23 02-1, #24 02-2, #25 02-3, #26 02-4 | Tự đặt lại mật khẩu qua email — LAB-4 SCR001 đã chốt không có trong baseline (SYS_ADMIN cấp lại) |
+| F002, SCR003, SCR004, FLOW001, ADR-0004 | #3 E03 | #27 03-1, #28 03-2, #29 03-3, #30 03-4, #31 03-5, #32 03-6 | Điều kiện 解除 có cấu trúc (hạn mức tạm thời) — FLOW001 để mặc định là text; chưa cần |
+| F003, F004, SCR006–008, FLOW006, ADR-0005 | #4 E04 | #33 04-1, #34 04-2, #35 04-3, #36 04-4, #37 04-5, #38 04-6 | Không có — toàn bộ spec đã thành issue |
+| F005, SCR009, SCR010, FLOW002 | #5 E05 | #39 05-1, #40 05-2, #41 05-3, #42 05-4, #43 05-5 | Không có — toàn bộ spec đã thành issue |
+| F006, SCR011, SCR013, FLOW003 | #6 E06 | #44 06-1, #45 06-2, #46 06-3, #47 06-4, #48 06-5, #49 06-6 | 予約相対 (OPT-02) — ngoài baseline, RFP không yêu cầu |
+| F007, SCR012, ADR-0009 | #7 E07 | #50 07-1, #51 07-2 | Lịch phiên せり, bảng tiến độ — LAB-4 đã bỏ (せり 10%) |
+| F008, SCR014, SCR015, MOD001, FLOW003b, ADR-0003 | #8 E08 | #52 08-1, #53 08-2, #54 08-3, ↳ #55 08-3a, ↳ #56 08-3b, ↳ #57 08-3c, ↳ #58 08-3d, #59 08-4, #60 08-5 | Không có — toàn bộ spec đã thành issue |
+| F009, SCR016, FLOW004 | #9 E09 | #61 09-1, #62 09-2, #63 09-3, #64 09-4 | Không có — toàn bộ spec đã thành issue |
+| F010, F011, SCR017–019, FLOW005 | #10 E10 | #65 10-1, #66 10-2, #67 10-3, #68 10-4, #69 10-5 | Không có — toàn bộ spec đã thành issue |
+| F012, SCR020, FLOW005 ALG-INC-01 | #11 E11 | #70 11-1, #71 11-2, #72 11-3, #73 11-4, #74 11-5, #75 11-6, #76 11-7, #77 11-8, #78 11-9, #79 11-10, #80 11-11 | PDF 計算書 / 返還インボイス (OPT-04) — không có trong 12 báo cáo bắt buộc |
+| F013, SCR021, rfp-compliance-matrix §3, ADR-0008 | #12 E12 | #81 12-1, #82 12-2, #83 12-3, #84 12-4, #85 12-5, #86 12-6, #87 12-7 | Trang công bố kết quả (OPT-03, chờ Q-07); gửi file kế toán tự động (SFTP/API) — chờ buổi họp giao diện |
+| F014–F017, SCR002, SCR022–024, ADR-0007 | #13 E13 | #88 13-1, #89 13-2, #90 13-3, #91 13-4, #92 13-5 | 仲卸商品掲載・買出人注文 (OPT-01) — SCOPE-OUT-04 |
+| F018, ADR-0006 | #14 E14 | #93 14-1, ↳ #94 14-1a, ↳ #95 14-1b, ↳ #96 14-1c, #97 14-2, #98 14-3, #99 14-4 | Không có — toàn bộ spec đã thành issue |
+| F019 | #15 E15 | #100 15-1, #101 15-2, #102 15-3, #103 15-4 | Số hóa sổ giấy cũ — RFP 10-01 không yêu cầu; chỉ migrate dữ liệu điện tử |
+| architecture.md § NFR, compliance §4 | #16 E16 | #104 16-1, #105 16-2, #106 16-3, #107 16-4, #108 16-5, #109 16-6, #110 16-7 | UAT 6 tuần, đào tạo, hypercare 30 ngày — ngoài chế tạo (PREMISE L5-A6) |
 <!-- /TABLE:spec-issue -->
 
-**Phần spec chưa thành issue và vì sao**
+**Phần chưa thành issue không gắn với một epic cụ thể**
 
 | Phần spec LAB-4 | Vì sao chưa thành issue |
 |---|---|
-| Option OPT-01…OPT-07 (仲卸注文, 予約相対, trang công bố, PDF 計算書, mua từ xa, AI gợi ý chất lượng, phân tích) | Ngoài baseline (RFP 04-05: Option báo giá riêng, không gộp vào công số baseline) |
-| 要件定義, UAT 6 tuần (ACC-GATE-01), đào tạo theo role, hypercare 30 ngày, quản lý dự án | Không phải chế tạo; nằm ngoài backlog theo giả định L5-A6 |
+| Option OPT-05 mua từ xa, OPT-06 AI gợi ý chất lượng, OPT-07 phân tích / dự báo | Ngoài baseline (RFP 04-05: Option báo giá riêng, không gộp vào công số baseline) |
+| 要件定義, quản lý dự án | Không phải chế tạo; nằm ngoài backlog theo giả định L5-A6 |
 | API contract chi tiết từng endpoint | Viết trong issue khi làm (giả định L5-A4), không tách issue riêng |
-| Câu hỏi khách không chặn việc (Q-03, Q-04, Q-05, Q-07, Q-08, Q-09, Q-10, Q-12, Q-13, Q-14) | Thiết kế đã có phương án mặc định; chỉ tạo issue làm rõ cho câu hỏi chặn việc (Q-01/02/11 → 11-11, Q-06 → 12-7) |
-| Kiến nghị router 4G dự phòng (ADR-0006) | Việc hạ tầng phía khách, không phải phần mềm |
+| Câu hỏi khách không chặn việc (Q-03, Q-04, Q-05, Q-07, Q-08, Q-09, Q-10, Q-12, Q-13, Q-14) | Thiết kế đã có phương án mặc định; chỉ tạo issue làm rõ cho câu hỏi chặn việc (Q-01/02/11 → #80, Q-06 → #87) |
 
 ## 3. Hạng mục chịu ràng buộc đặc thù của đề
 
@@ -88,12 +87,12 @@ Nguồn dữ liệu duy nhất: [`backlog/backlog-data.mjs`](backlog/backlog-dat
 
 | Spec | Chỗ hở / mâu thuẫn | Xử lý |
 |---|---|---|
-| SCR011 §3, SCR016 §3 | 2 phần tử có trên wireframe nhưng spec chưa gán mã (badge "NEW") | Đã sửa thiết kế — PREMISE **P-01**; issue 16-6 |
-| SCR010, FLOW002 § 繰越 | Thao tác 繰越 không có spec UI | Đã sửa thiết kế — PREMISE **P-02**; tạo issue làm rõ 16-7 |
+| SCR011 §3, SCR016 §3 | 2 phần tử có trên wireframe nhưng spec chưa gán mã (badge "NEW") | Đã sửa thiết kế — PREMISE **P-01** (bổ sung mã thực hiện ở #109) |
+| SCR010, FLOW002 § 繰越 | Thao tác 繰越 không có spec UI | Đã sửa thiết kế — PREMISE **P-02** (chi tiết UI chốt ở #110) |
 | MOD001 / SCR014 | Form đơn sửa dùng ở 5 màn nhưng spec nằm trong SCR014, không có owner | Đã sửa thiết kế — PREMISE **P-03** |
 | ADR-0001 (test tập trung) | "Bộ test hồi quy cho mọi BR/FR P0" là một khối không xong được trong một sprint | Đã sửa thiết kế — PREMISE **P-04** |
-| FLOW005 ALG-INC-01 + Q-01/Q-02/Q-11 | Công thức 奨励金 còn 3 câu hỏi chưa có câu trả lời | Tạo issue làm rõ 11-11 (Sprint 1, đang Blocked) — hướng chốt ở PREMISE §3 |
-| ADR-0008 + Q-06 | Định dạng file kế toán chờ buổi họp giao diện | Tạo issue làm rõ 12-7 (Sprint 2) |
+| FLOW005 ALG-INC-01 + Q-01/Q-02/Q-11 | Công thức 奨励金 còn 3 câu hỏi chưa có câu trả lời | Tạo issue làm rõ (#80) — Sprint 1, đang Blocked; hướng làm tạm ở PREMISE §3 |
+| ADR-0008 + Q-06 | Định dạng file kế toán chờ buổi họp giao diện | Tạo issue làm rõ (#87) — Sprint 2 |
 | Không có spec về đội hình, tốc độ | Không chia được sprint | Giả định — PREMISE **L5-A1** |
 | Screen spec không có API contract | Không viết được tiêu chí xong cho endpoint | Giả định — PREMISE **L5-A4** |
 | 14 màn chỉ có mô tả ở screen-list | Rủi ro làm lại UI | Giả định — PREMISE **L5-A5** |
