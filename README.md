@@ -12,11 +12,11 @@
 | | |
 |---|---|
 | Repo | https://github.com/trangttt-0578/sakura-market-lab5 |
-| GitHub Project | PROJECT_URL |
+| GitHub Project | https://github.com/users/trangttt-0578/projects/1 |
 | Báo cáo HTML chấm SWP (trong repo) | [`reports/swp-report.html`](reports/swp-report.html) · xem trực tiếp: https://trangttt-0578.github.io/sakura-market-lab5/reports/swp-report.html |
 | Burndown Sprint 1 | [`reports/sprint-1-burndown.svg`](reports/sprint-1-burndown.svg) |
 
-Kiểm tra truy cập: repo, Project và trang HTML mở được không cần đăng nhập — ACCESS_CHECK
+Kiểm tra truy cập không đăng nhập (2026-11-29, gọi không kèm token): repo, Project (public) và 2 trang trên GitHub Pages đều trả về 200. Đã mở thử bằng cửa sổ ẩn danh: INCOGNITO_CHECK
 
 ## Cấu trúc repo
 | File / thư mục | Nội dung |
@@ -32,7 +32,7 @@ Kiểm tra truy cập: repo, Project và trang HTML mở được không cần �
 | `backlog/backlog-data.mjs` | Nguồn dữ liệu duy nhất của backlog (epic, issue, S/C, spec căn cứ, phụ trách giả định, sprint, kết quả review, mô phỏng Sprint 1) |
 | `backlog/scored-backlog.json`, `backlog/sprint-1-burndown.json` | Kết quả chấm điểm và burndown do script sinh |
 | `backlog/github-state.json` | Ánh xạ mã issue ↔ số issue / item trên GitHub (để chạy lại không trùng) |
-| `backlog/scripts/` | Script đẩy backlog lên GitHub (issue, sub-issue, Project, field), mô phỏng burndown, sinh bảng Markdown |
+| `backlog/scripts/` | Script đẩy backlog lên GitHub (issue, sub-issue, Project, field), đối chiếu Project với dữ liệu, mô phỏng burndown, sinh bảng Markdown |
 | `.gitignore` | — |
 
 Chạy lại toàn bộ: `node skills/swp-scoring/scripts/score-backlog.mjs` → `node backlog/scripts/simulate-sprint-1-burndown.mjs` → `node backlog/scripts/push-backlog-to-github.mjs` → `node backlog/scripts/render-markdown-tables.mjs`.

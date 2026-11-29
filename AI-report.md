@@ -33,6 +33,8 @@ Các bước còn lại (đọc 30 issue mẫu, kiểm tra số liệu, rà rủ
 | 5 | **Mạng ngắt giữa lúc tạo issue**: issue #50 đã tạo nhưng chưa ghi trạng thái → chạy lại sẽ trùng | Log script | Ghi tay #50 sau khi kiểm tiêu đề; thêm bước đối chiếu đầu script và mở rộng danh sách lỗi được thử lại |
 | 6 | **Báo cáo tiến độ dễ tô hồng**: số burndown là giả lập, có thể đọc nhầm thành tiến độ thật; và "77%" nghe ổn nhưng kéo dài ra là trễ ~2 sprint | Tự rà báo cáo | Ghi rõ "dữ liệu giả lập" ở đầu báo cáo và trên hình; thêm dự báo theo tốc độ thật (R-2) thay vì chỉ báo % hoàn thành |
 | 7 | **Lịch sprint bỏ qua ngày nghỉ**: iteration 14 ngày đều nhau không tính 年末年始 (khách) và Tết (đội VN) | Khi viết rủi ro | Thêm R-4, R-5 với hành động cụ thể |
+| 8 | **Không tin "script chạy xong" = Project đúng**: cần bằng chứng field trên Project khớp dữ liệu | Sau khi đẩy | Viết `verify-project-against-backlog.mjs` đọc ngược Project: 110/110 item, tổng 441 SWP / 1.866 giờ, Status, Iteration, Loại, Phụ trách đều khớp. Lần chạy thử đầu bắt được chính lỗi của script kiểm tra (điều kiện "Loại = Epic" luôn đúng vì tiêu đề epic có chữ "Epic") → sửa lại cho chặt |
+| 9 | **Đẩy chậm do giới hạn API của GitHub**: 6 lệnh / item → ~17–56 giây / item, tổng ~55 phút | Log script | Chấp nhận lần này (không đổi giữa chừng để tránh lệch trạng thái). Làm thật: gom các lệnh đặt field vào một mutation GraphQL |
 
 ## 3. Điểm đặc biệt trong cách dùng AI
 
